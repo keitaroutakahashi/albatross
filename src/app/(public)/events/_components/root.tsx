@@ -5,7 +5,7 @@ import { EventFilter } from "@/app/(public)/events/_components/event-filter";
 import { EventList } from "@/app/(public)/events/_components/event-list";
 
 type Props = {
-  season?: string;
+  season?: string | string[];
   type?: string;
 };
 

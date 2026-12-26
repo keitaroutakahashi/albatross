@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { EventCardHeader } from "@/app/_features/events/components/event-card-header";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import type { EventModel } from "@/generated/prisma/models/Event";
 import type { GroundModel } from "@/generated/prisma/models/Ground";
 
@@ -11,8 +11,8 @@ type Props = {
 export const PracticeCard = ({ event, practice }: Props) => {
   return (
     <li>
-      <Link
-        href={`/events/${event.id}`}
+      <EventLink
+        eventId={event.id}
         className="flex flex-col @content:flex-row border border-gray-300 rounded overflow-hidden hover:border-black transition cursor-pointer"
       >
         <EventCardHeader date={event.date} label="練習" />
@@ -33,7 +33,7 @@ export const PracticeCard = ({ event, practice }: Props) => {
             </>
           )}
         </div>
-      </Link>
+      </EventLink>
     </li>
   );
 };
