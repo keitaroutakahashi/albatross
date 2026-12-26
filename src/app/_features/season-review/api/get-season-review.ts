@@ -1,6 +1,7 @@
 import { getBattingStats } from "@/app/_features/members/api/get-batting-stats";
 import { getContributionStats } from "@/app/_features/members/api/get-contribution-stats";
 import { getPitchingStats } from "@/app/_features/members/api/get-pitching-stats";
+import { getGameTotals } from "@/app/_utils/stats/game-score";
 import {
   buildAwards,
   buildMemberReviews,
@@ -20,6 +21,8 @@ export const getSeasonGames = async (season: number) =>
       result: true,
       teamScore: true,
       opponentScore: true,
+      teamForfeitedRuns: true,
+      opponentForfeitedRuns: true,
       opponent: { select: { name: true } },
       event: { select: { date: true } },
     },
@@ -30,19 +33,26 @@ export type SeasonGame = Awaited<ReturnType<typeof getSeasonGames>>[number];
 
 /** 最も点差をつけて勝った試合と、最も多く得点した試合（同じ試合なら 1 件にまとめる） */
 const pickMemorableGames = (games: SeasonGame[]) => {
-  const margin = (g: SeasonGame) => (g.teamScore ?? 0) - (g.opponentScore ?? 0);
+  // 1 試合の記録なので、献上点を含めたスコアで比べて表示する
+  const scored = games.flatMap((game) => {
+    const score = getGameTotals(game);
+    return score ? [{ game, score }] : [];
+  });
 
-  const biggestWin = games
-    .filter((g) => g.result === "win")
-    .toSorted((a, b) => margin(b) - margin(a))[0];
-  const mostRuns = games
-    .filter((g) => (g.teamScore ?? 0) > 0)
-    .toSorted((a, b) => (b.teamScore ?? 0) - (a.teamScore ?? 0))[0];
+  const biggestWin = scored
+    .filter(({ game }) => game.result === "win")
+    .toSorted(
+      (a, b) =>
+        b.score.team - b.score.opponent - (a.score.team - a.score.opponent),
+    )[0];
+  const mostRuns = scored
+    .filter(({ score }) => score.team > 0)
+    .toSorted((a, b) => b.score.team - a.score.team)[0];
 
   return [
-    ...(biggestWin ? [{ label: "最大点差の勝利", game: biggestWin }] : []),
-    ...(mostRuns && mostRuns.eventId !== biggestWin?.eventId
-      ? [{ label: "最多得点", game: mostRuns }]
+    ...(biggestWin ? [{ label: "最大点差の勝利", ...biggestWin }] : []),
+    ...(mostRuns && mostRuns.game.eventId !== biggestWin?.game.eventId
+      ? [{ label: "最多得点", ...mostRuns }]
       : []),
   ];
 };

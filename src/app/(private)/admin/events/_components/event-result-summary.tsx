@@ -1,4 +1,4 @@
-import { getGameTotals } from "@/app/(private)/admin/_utils/event-display";
+import { getGameTotals } from "@/app/_utils/stats/game-score";
 import { cn } from "@/lib/utils";
 
 type Props = {

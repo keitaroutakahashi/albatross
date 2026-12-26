@@ -1,5 +1,6 @@
 import { gameTypeLabel, weatherLabel } from "@/app/_constants/labels";
 import { formatSeason } from "@/app/_utils/season";
+import { getGameTotals } from "@/app/_utils/stats/game-score";
 import type { GameType, Weather } from "@/generated/prisma/enums";
 
 type ScoreSource = {
@@ -8,20 +9,6 @@ type ScoreSource = {
   teamForfeitedRuns: number | null;
   opponentForfeitedRuns: number | null;
 };
-
-/**
- * 献上点を含めた合計点。得点が未入力なら null。
- * 勝敗は、この合計で決まる。
- */
-export const getGameTotals = (
-  game: ScoreSource,
-): { team: number; opponent: number } | null =>
-  game.teamScore !== null && game.opponentScore !== null
-    ? {
-        team: game.teamScore + (game.teamForfeitedRuns ?? 0),
-        opponent: game.opponentScore + (game.opponentForfeitedRuns ?? 0),
-      }
-    : null;
 
 /** 試合の得点を「3-1」の形で返す。得点が未入力なら null。表示も、献上点を含めた合計にそろえる */
 export const formatGameScore = (game: ScoreSource): string | null => {

@@ -12,7 +12,9 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  description: "",
+  description: "草野球チーム Albatross の試合日程・結果と成績",
+  // title と description はページの値が使われ、画像は opengraph-image が使われる
+  openGraph: { siteName: "Albatross", locale: "ja_JP", type: "website" },
   title: {
     template: "%s | Albatross",
     default: "Albatross",

@@ -1,4 +1,5 @@
 import type { GameWithRelations } from "@/app/_features/games/api/get-games";
+import { getGameTotals } from "@/app/_utils/stats/game-score";
 
 type Props = {
   game: GameWithRelations;
@@ -19,6 +20,7 @@ const getResultBadge = (result: GameWithRelations["result"]) => {
 
 export const GameCardScoreInfo = ({ game }: Props) => {
   const resultBadge = getResultBadge(game.result);
+  const totals = getGameTotals(game);
   // チーム表示（GameCardBody）と左右の並びを揃える
   const isFirstBatting = game.isFirstBatting ?? true;
 
@@ -33,13 +35,13 @@ export const GameCardScoreInfo = ({ game }: Props) => {
           <div className="">
             {game.event.status !== "canceled" && (
               <span className="text-3xl font-bold">
-                {isFirstBatting ? game.teamScore : game.opponentScore}
+                {isFirstBatting ? totals?.team : totals?.opponent}
               </span>
             )}
             <span className="text-2xl font-bold mx-2">-</span>
             {game.event.status !== "canceled" && (
               <span className="text-3xl font-bold">
-                {isFirstBatting ? game.opponentScore : game.teamScore}
+                {isFirstBatting ? totals?.opponent : totals?.team}
               </span>
             )}
           </div>
