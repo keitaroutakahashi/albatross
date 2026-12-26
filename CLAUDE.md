@@ -27,6 +27,7 @@ pnpm start            # 本番サーバー起動
 # コード品質
 pnpm lint             # Biome + Knip でリント
 pnpm typecheck        # 型チェック
+pnpm test             # テスト実行（Vitest）
 
 # データベース
 pnpm db:up            # Docker で PostgreSQL 起動

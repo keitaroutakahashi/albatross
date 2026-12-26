@@ -194,12 +194,12 @@ describe("終了した試合は、情報があるものだけ表示する", () =
         .getAllByRole("columnheader")
         .map((th) => th.textContent);
       const cells = screen.getAllByRole("cell").map((td) => td.textContent);
-      return { headers, value: cells[headers.indexOf("得点圏打率")] };
+      return { headers, value: cells[headers.indexOf("得点圏")] };
     };
 
-    it("出塁率の右隣に、得点圏打率の列がある", () => {
+    it("出塁率の右隣に、得点圏（打率）の列がある", () => {
       const { headers } = rispOf([{ result: "single" }]);
-      expect(headers.indexOf("得点圏打率")).toBe(headers.indexOf("出塁率") + 1);
+      expect(headers.indexOf("得点圏")).toBe(headers.indexOf("出塁率") + 1);
     });
 
     it("得点圏の打数に対する安打の割合を表示する", () => {

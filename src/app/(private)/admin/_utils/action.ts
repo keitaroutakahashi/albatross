@@ -18,8 +18,7 @@ const formDataToValues = (formData: FormData): FormValues => {
 };
 
 type ParseResult<S extends z.ZodType> =
-  | { success: true; data: z.output<S> }
-  | { success: false; state: ActionState };
+  { success: true; data: z.output<S> } | { success: false; state: ActionState };
 
 export const parseForm = <S extends z.ZodType>(
   schema: S,
