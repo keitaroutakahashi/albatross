@@ -5,17 +5,26 @@ import { LatestGame } from "@/app/(public)/_components/latest-game";
 import { NextGameBar } from "@/app/(public)/_components/next-game-bar";
 import { PitchingStats } from "@/app/(public)/_components/pitching-stats";
 import { Schedule } from "@/app/(public)/_components/schedule";
+import { SeasonBanner } from "@/app/(public)/_components/season-banner";
+
+// 直近の試合・次の試合・今シーズンは日付で切り替わるため、管理画面の更新がなくても作り直す
+export const revalidate = 3600;
 
 export default function Page() {
   return (
     <div className="">
-      {/* Hero と NextGameBar を合わせてファーストビューの縦幅いっぱいにする。
+      {/* 最初の画面に直近の結果や次の試合が入るよう、写真の高さを抑える。
           dvh だとスマホのスクロールでアドレスバーが出入りするたびに高さが変わり、
           object-cover の画像が拡大・縮小して見えるため、高さが変わらない svh を使う */}
-      <div className="flex flex-col h-[calc(100svh-var(--size-header-height))]">
-        <Hero />
+      <div className="flex flex-col">
+        <div className="flex flex-col h-[40svh] min-h-64 md:h-[55svh]">
+          <Hero />
+        </div>
         <NextGameBar />
       </div>
+      <Suspense fallback={null}>
+        <SeasonBanner />
+      </Suspense>
       {/* 試合データの取得を待たずに以降を先に描画する。
           終了した試合が無ければ LatestGame は何も描画しないため fallback も置かない */}
       <Suspense fallback={null}>

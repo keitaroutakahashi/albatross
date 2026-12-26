@@ -29,7 +29,7 @@ export const Hero = () => {
       ))}
       {/* テキストの可読性を確保するためのオーバーレイ */}
       <div className="absolute inset-0 bg-primary/70" />
-      <div className="absolute inset-0 flex items-end px-6 pb-16 md:px-10 md:pb-24">
+      <div className="absolute inset-0 flex items-end px-6 pb-6 md:px-10 md:pb-12">
         <p className="text-5xl md:text-8xl font-bold leading-none tracking-tight text-white/80">
           WE ARE
           <br />
