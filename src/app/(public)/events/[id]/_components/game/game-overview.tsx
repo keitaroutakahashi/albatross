@@ -2,6 +2,7 @@ import Image from "next/image";
 import { InitialIcon } from "@/app/_components/ui/initial-icon";
 import type { GameDetail } from "@/app/_features/games/api/get-games";
 import { getGameStatusText } from "@/app/_features/games/utils/get-game-status-text";
+import { getGameTotals } from "@/app/_utils/stats/game-score";
 import { OverviewBackground } from "@/app/(public)/events/[id]/_components/overview-background";
 
 type Props = {
@@ -9,6 +10,8 @@ type Props = {
 };
 
 export const GameOverview = ({ game }: Props) => {
+  const totals = getGameTotals(game);
+
   return (
     <div className="relative py-14 @content:py-20">
       <OverviewBackground imagePath={game.ground?.imagePath} />
@@ -35,11 +38,11 @@ export const GameOverview = ({ game }: Props) => {
 
           <div className="grid grid-cols-3 place-items-center">
             <span className="text-4xl @content:text-7xl font-bold tracking-wider">
-              {game.isFirstBatting ? game.teamScore : game.opponentScore}
+              {game.isFirstBatting ? totals?.team : totals?.opponent}
             </span>
             <span className="text-2xl @content:text-5xl font-bold">-</span>
             <span className="text-4xl @content:text-7xl font-bold tracking-wider">
-              {game.isFirstBatting ? game.opponentScore : game.teamScore}
+              {game.isFirstBatting ? totals?.opponent : totals?.team}
             </span>
           </div>
 

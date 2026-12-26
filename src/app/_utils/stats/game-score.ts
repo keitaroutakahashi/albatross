@@ -46,3 +46,25 @@ export const calcGameScore = ({
     ),
   };
 };
+
+type ScoreSource = {
+  teamScore: number | null;
+  opponentScore: number | null;
+  teamForfeitedRuns: number | null;
+  opponentForfeitedRuns: number | null;
+};
+
+/**
+ * 1 試合のスコア（献上点を含めた合計）。得点が未入力なら null。
+ * 勝敗はこの合計で決まるため、試合のスコアはこれを表示する。
+ * チームの総得点・総失点には献上点を含めないので、集計には使わない
+ */
+export const getGameTotals = (
+  game: ScoreSource,
+): { team: number; opponent: number } | null =>
+  game.teamScore !== null && game.opponentScore !== null
+    ? {
+        team: game.teamScore + (game.teamForfeitedRuns ?? 0),
+        opponent: game.opponentScore + (game.opponentForfeitedRuns ?? 0),
+      }
+    : null;

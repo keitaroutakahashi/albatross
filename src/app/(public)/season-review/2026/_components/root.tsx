@@ -32,7 +32,7 @@ export const Root = async () => {
       {memorableGames.length > 0 && (
         <section className="bg-primary px-3 pb-10">
           <ul className="flex flex-col gap-3">
-            {memorableGames.map(({ label, game }) => (
+            {memorableGames.map(({ label, game, score }) => (
               <li key={label}>
                 <Link
                   href={`/events/${game.eventId}`}
@@ -48,7 +48,7 @@ export const Root = async () => {
                     </p>
                   </div>
                   <p className="font-(family-name:--font-roboto) text-3xl font-black whitespace-nowrap tabular-nums">
-                    {game.teamScore}-{game.opponentScore}
+                    {score.team}-{score.opponent}
                   </p>
                 </Link>
               </li>

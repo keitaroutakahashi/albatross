@@ -1,4 +1,4 @@
-import { calcGameScore } from "@/app/_utils/stats/game-score";
+import { calcGameScore, getGameTotals } from "@/app/_utils/stats/game-score";
 
 const base = { teamForfeitedRuns: 0, opponentForfeitedRuns: 0 };
 
@@ -45,5 +45,29 @@ describe("calcGameScore", () => {
         opponentForfeitedRuns: 0,
       }),
     ).toEqual({ teamScore: null, opponentScore: null, result: null });
+  });
+});
+
+describe("getGameTotals", () => {
+  it("得点に献上点を足した合計を返す。未入力の献上点は 0 として扱う", () => {
+    expect(
+      getGameTotals({
+        teamScore: 3,
+        opponentScore: 1,
+        teamForfeitedRuns: 2,
+        opponentForfeitedRuns: null,
+      }),
+    ).toEqual({ team: 5, opponent: 1 });
+  });
+
+  it("どちらかの得点が未入力なら null", () => {
+    expect(
+      getGameTotals({
+        teamScore: 3,
+        opponentScore: null,
+        teamForfeitedRuns: null,
+        opponentForfeitedRuns: null,
+      }),
+    ).toBeNull();
   });
 });

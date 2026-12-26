@@ -3,7 +3,6 @@ import {
   describeReview,
   describeSchedule,
   formatGameScore,
-  getGameTotals,
 } from "@/app/(private)/admin/_utils/event-display";
 
 describe("formatGameScore", () => {
@@ -27,30 +26,6 @@ describe("formatGameScore", () => {
 
   it("得点が未入力なら null", () => {
     expect(formatGameScore({ ...base, teamScore: null })).toBeNull();
-  });
-});
-
-describe("getGameTotals", () => {
-  it("得点に献上点を足した合計を返す。未入力の献上点は 0 として扱う", () => {
-    expect(
-      getGameTotals({
-        teamScore: 3,
-        opponentScore: 1,
-        teamForfeitedRuns: 2,
-        opponentForfeitedRuns: null,
-      }),
-    ).toEqual({ team: 5, opponent: 1 });
-  });
-
-  it("どちらかの得点が未入力なら null", () => {
-    expect(
-      getGameTotals({
-        teamScore: 3,
-        opponentScore: null,
-        teamForfeitedRuns: null,
-        opponentForfeitedRuns: null,
-      }),
-    ).toBeNull();
   });
 });
 

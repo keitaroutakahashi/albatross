@@ -10,6 +10,7 @@ import {
   formatAsYYYYMMDDWithDot,
   formatToShortDayNameEn,
 } from "@/app/_utils/date/date";
+import { getGameTotals } from "@/app/_utils/stats/game-score";
 
 const getResultLabel = (result: GameWithRelations["result"]) => {
   switch (result) {
@@ -31,6 +32,8 @@ export const LatestGame = async () => {
   if (!game) {
     return null;
   }
+
+  const totals = getGameTotals(game);
 
   const opponentName = game.opponent?.name ?? "未定";
   const resultLabel = getResultLabel(game.result);
@@ -92,9 +95,9 @@ export const LatestGame = async () => {
 
           <div className="flex flex-col items-center gap-y-4">
             <p className="flex items-center gap-x-3 font-(family-name:--font-roboto) text-6xl md:text-7xl font-bold leading-none tracking-wider whitespace-nowrap tabular-nums">
-              <span>{game.teamScore ?? "-"}</span>
+              <span>{totals?.team ?? "-"}</span>
               <span className="text-3xl md:text-4xl text-white/60">-</span>
-              <span>{game.opponentScore ?? "-"}</span>
+              <span>{totals?.opponent ?? "-"}</span>
             </p>
             <p className="max-w-32 md:max-w-56 text-center text-xs md:text-base font-bold text-white/70">
               {game.ground?.name ?? "会場未定"}
