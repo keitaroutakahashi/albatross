@@ -55,6 +55,6 @@
       "mcp__supabase__execute_sql"
     ]
   },
-  "model": "opusplan",
-  "effortLevel": "high"
+  "model": "opus",
+  "effortLevel": "xhigh"
 }
