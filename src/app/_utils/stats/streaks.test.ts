@@ -3,6 +3,8 @@ import type { AtBatResult } from "@/generated/prisma/enums";
 
 const HIT: AtBatResult[] = ["single", "strikeout"];
 const OUT: AtBatResult[] = ["groundOut"];
+/** 連続出塁だけが続き、連続安打は途切れる試合 */
+const WALK: AtBatResult[] = ["walk", "strikeout"];
 
 const countOf = (games: AtBatResult[][], type: "hit" | "onBase") =>
   getCurrentStreaks(games).find((s) => s.type === type)?.games ?? 0;
@@ -33,7 +35,7 @@ describe("getCurrentStreaks", () => {
     expect(getCurrentStreaks([])).toEqual([]);
   });
 
-  // 前後の 2 試合（安打あり）に挟んだ試合の影響を見る。
+  // 記録が続いている 2 試合の間に挟み、その試合の影響を見る。
   // 維持なら 2、+1 なら 3、途切れるなら最後の 1 試合だけになり表示されない（0）
   it.each<{
     name: string;
@@ -68,12 +70,8 @@ describe("getCurrentStreaks", () => {
       onBase: 0,
     },
   ])("$name の試合を挟んだときの連続記録", ({ results, hit, onBase }) => {
-    const games = [HIT, results, HIT];
-
-    expect(countOf(games, "hit")).toBe(hit);
-    // 安打と同じ試合数のときは安打だけが返る
-    expect(Math.max(countOf(games, "onBase"), countOf(games, "hit"))).toBe(
-      onBase,
-    );
+    expect(countOf([HIT, results, HIT], "hit")).toBe(hit);
+    // 安打の試合で挟むと、連続安打と同じ数になって連続出塁が返らない
+    expect(countOf([WALK, results, WALK], "onBase")).toBe(onBase);
   });
 });

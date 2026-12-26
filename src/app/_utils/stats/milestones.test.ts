@@ -1,6 +1,7 @@
 import {
   getAchievedMilestones,
   getUpcomingMilestones,
+  type MilestoneStat,
   type RecordTotals,
 } from "@/app/_utils/stats/milestones";
 
@@ -35,12 +36,24 @@ describe("getUpcomingMilestones", () => {
     expect(getUpcomingMilestones(totals({ hits: 10 }))[0].target).toBe(20);
   });
 
-  it("残りが少ない順に並べ、同じなら安打・本塁打・打点・盗塁・奪三振・出場試合の順にする", () => {
+  it("残りが少ない順に並べる", () => {
     const result = getUpcomingMilestones(
       totals({ games: 19, rbi: 18, stolenBases: 9 }),
     );
 
     expect(result.map((m) => m.stat)).toEqual(["stolenBases", "games", "rbi"]);
+  });
+
+  it.each<[MilestoneStat, MilestoneStat]>([
+    ["hits", "homeRuns"],
+    ["homeRuns", "rbi"],
+    ["rbi", "stolenBases"],
+    ["stolenBases", "strikeouts"],
+    ["strikeouts", "games"],
+  ])("残りが同じなら、%s を %s より先にする", (first, second) => {
+    const result = getUpcomingMilestones(totals({ [second]: 9, [first]: 9 }));
+
+    expect(result.map((m) => m.stat)).toEqual([first, second]);
   });
 
   it("3 件までにする", () => {
@@ -57,6 +70,12 @@ describe("getUpcomingMilestones", () => {
     );
 
     expect(result.map((m) => m.stat)).toEqual(["games", "strikeouts"]);
+  });
+
+  it("奪三振も、残り 4 ならあと少しに含めない", () => {
+    const result = getUpcomingMilestones(totals({ strikeouts: 26, hits: 8 }));
+
+    expect(result.map((m) => m.stat)).toEqual(["hits"]);
   });
 
   it("あと少しの記録が無ければ、最も近い 1 件を出す", () => {
@@ -108,9 +127,19 @@ describe("getAchievedMilestones", () => {
     ).toEqual([{ stat: "strikeouts", target: 10 }]);
   });
 
-  it("初めての記録は節目 1 として返す。初出場は含めない", () => {
-    expect(
-      getAchievedMilestones(totals(), totals({ hits: 2, games: 1 })),
-    ).toEqual([{ stat: "hits", target: 1 }]);
+  it.each<MilestoneStat>([
+    "hits",
+    "homeRuns",
+    "rbi",
+    "stolenBases",
+    "strikeouts",
+  ])("初めての %s は、節目 1 として返す", (stat) => {
+    expect(getAchievedMilestones(totals(), totals({ [stat]: 2 }))).toEqual([
+      { stat, target: 1 },
+    ]);
+  });
+
+  it("初出場は節目に含めない", () => {
+    expect(getAchievedMilestones(totals(), totals({ games: 1 }))).toEqual([]);
   });
 });

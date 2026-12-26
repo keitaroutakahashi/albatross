@@ -40,8 +40,8 @@ describe("MemberRecords", () => {
     expect(link).toHaveTextContent("2026.07.04 vs 相手チーム");
   });
 
-  it("連続記録と、次の節目までの残りを表示する", () => {
-    render(
+  it("連続記録と、次の節目までの残りと進み具合を表示する", () => {
+    const { container } = render(
       <MemberRecords
         records={{
           ...empty,
@@ -60,5 +60,6 @@ describe("MemberRecords", () => {
       "3 試合連続出塁中",
       "通算 20 試合出場まであと 2 試合",
     ]);
+    expect(container.querySelector("[style]")).toHaveStyle({ width: "90%" });
   });
 });
