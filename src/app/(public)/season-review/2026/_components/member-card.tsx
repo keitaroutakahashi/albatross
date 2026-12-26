@@ -35,7 +35,9 @@ type Props = {
 export const MemberCard = ({ member, path }: Props) => (
   <li
     id={`member-${member.memberId}`}
-    className="scroll-mt-20 overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-gray-200 target:ring-4 target:ring-amber-400"
+    // 表彰の名前から移動したときに focus を受ける
+    tabIndex={-1}
+    className="scroll-mt-20 overflow-hidden rounded-xl bg-white shadow-md outline-none ring-1 ring-gray-200 target:ring-4 target:ring-amber-400 focus:ring-4 focus:ring-amber-400"
   >
     <div className="relative overflow-hidden border-b-4 border-secondary bg-linear-to-br from-primary via-primary to-indigo-800 px-4 py-4 text-white">
       <span

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Sheen } from "@/app/_components/ui/sheen";
 import type { Award } from "@/app/_utils/stats/season-review";
+import { JumpToMemberButton } from "@/app/(public)/season-review/2026/_components/jump-to-member-button";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -53,7 +54,7 @@ export const AwardCard = ({ award, cardMemberIds }: Props) => {
           <span key={w.memberId} className="inline-block">
             {i > 0 && "・"}
             {cardMemberIds.has(w.memberId) ? (
-              <a href={`#member-${w.memberId}`}>{w.name}</a>
+              <JumpToMemberButton memberId={w.memberId} name={w.name} />
             ) : (
               w.name
             )}

@@ -86,7 +86,8 @@ export const Root = async () => {
 
         <p className="mt-6 text-xs text-gray-500">
           振り返りは参加率 {MIN_ATTENDANCE_RATE * 100}%
-          以上のメンバーが対象。成績は公式戦（終了した試合）のもので、参加回数・参加率・皆勤賞は練習を含みます
+          以上のメンバーが対象。戦績と打撃・投手の成績は公式戦（終了した試合）のもので、参加回数・参加率・皆勤賞は練習を、MVP
+          は練習試合を含みます
         </p>
 
         <div className="mt-6 flex justify-center">
