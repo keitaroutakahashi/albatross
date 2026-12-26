@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { sortMembersForSelect } from "@/app/_features/members/utils/member-order";
 import { formatMemberLabel } from "@/app/_utils/uniform-number";
 import { createPitchingResult } from "@/app/(private)/admin/_actions/pitching-result";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
@@ -9,7 +10,6 @@ import {
   getNextPitchingOrder,
 } from "@/app/(private)/admin/_data/game";
 import { parseId } from "@/app/(private)/admin/_utils/id";
-import { sortMembersForSelect } from "@/app/(private)/admin/_utils/member-order";
 import { LineupRequiredNotice } from "@/app/(private)/admin/events/[id]/_components/lineup-required-notice";
 import { PitchingResultForm } from "@/app/(private)/admin/events/[id]/_components/pitching-result-form";
 

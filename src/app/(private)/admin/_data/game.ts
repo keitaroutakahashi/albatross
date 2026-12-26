@@ -1,5 +1,5 @@
+import { sortMembersForSelect } from "@/app/_features/members/utils/member-order";
 import { requireAccess } from "@/app/(private)/admin/_utils/auth";
-import { sortMembersForSelect } from "@/app/(private)/admin/_utils/member-order";
 import prisma from "@/lib/prisma";
 
 /** イベント配下の試合データ。イベントが試合でなければ null */
