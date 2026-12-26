@@ -1,3 +1,4 @@
+import { statsMemberWhere } from "@/app/_features/members/api/member-filter";
 import {
   type MemberRanking,
   type MemberStatsBase,
@@ -30,7 +31,7 @@ type MemberStats = MemberStatsBase & {
 
 /**
  * 指定シーズンの投手成績上位者を取得する。
- * 集計対象は「終了した公式戦」かつ「現役の正規メンバー」。
+ * 集計対象は「終了した公式戦」かつ「退団者を含む正規メンバー」。
  */
 export const getPitchingLeaders = async (
   season: string | number,
@@ -46,7 +47,7 @@ export const getPitchingLeaders = async (
       where: {
         gameMember: {
           game: gameWhere,
-          member: { category: "regular", isActive: true },
+          member: statsMemberWhere,
         },
       },
       include: {

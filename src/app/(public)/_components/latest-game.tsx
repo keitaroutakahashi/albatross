@@ -36,7 +36,7 @@ export const LatestGame = async () => {
   const resultLabel = getResultLabel(game.result);
 
   return (
-    <section className="relative overflow-hidden bg-primary text-white pt-16 md:pt-24">
+    <section className="relative overflow-hidden bg-primary text-white">
       {/* 背景の透かしロゴ */}
       <Image
         src="/images/logo-initial.png"
@@ -46,9 +46,9 @@ export const LatestGame = async () => {
         className="pointer-events-none absolute -left-16 top-1/2 w-72 h-auto -translate-y-1/2 opacity-10 md:w-lg"
       />
 
-      <div className="relative px-5 py-12 md:px-10 md:py-20">
-        <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
-          <div className="flex items-center gap-4">
+      <div className="relative px-5 py-8 md:px-10 md:py-14">
+        <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
+          <div className="flex items-center justify-center md:justify-start gap-4">
             <p className="font-(family-name:--font-roboto) text-sm md:text-base font-bold tracking-widest">
               {formatAsYYYYMMDDWithDot(game.event.date)}{" "}
               <span className="uppercase">
@@ -75,7 +75,7 @@ export const LatestGame = async () => {
         </div>
 
         {/* 中央列はスコアの幅に合わせて広がるようにし、2 桁同士でも折り返させない */}
-        <div className="mt-12 md:mt-16 grid grid-cols-[1fr_auto_1fr] place-items-center gap-3 md:gap-6">
+        <div className="mt-6 md:mt-10 grid grid-cols-[1fr_auto_1fr] place-items-center gap-3 md:gap-6">
           {/* Albatross は常に左側に固定する */}
           <div className="flex flex-col items-center gap-y-3">
             <Image
@@ -109,7 +109,7 @@ export const LatestGame = async () => {
           </div>
         </div>
 
-        <div className="mt-12 md:mt-16 flex justify-center">
+        <div className="mt-6 md:mt-10 flex justify-center">
           <Button
             asChild
             size="lg"

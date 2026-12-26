@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import type { GameDetail } from "@/app/_features/games/api/get-games";
 import { AIAnalysis } from "@/app/(public)/events/[id]/_components/game/ai-analysis";
 import { BenchLineup } from "@/app/(public)/events/[id]/_components/game/bench-lineup";
+import { GameHighlights } from "@/app/(public)/events/[id]/_components/game/game-highlights";
 import { GameInfo } from "@/app/(public)/events/[id]/_components/game/game-info";
 import { GameResults } from "@/app/(public)/events/[id]/_components/game/game-results";
 import { GameStats } from "@/app/(public)/events/[id]/_components/game/game-stats";
@@ -155,6 +156,33 @@ describe("終了した試合は、情報があるものだけ表示する", () =
     });
   });
 
+  describe("ハイライト", () => {
+    it("MVP・戦評・評価点のどれもなければ表示しない", () => {
+      const { container } = render(
+        <GameHighlights game={gameOf("completed", { aiBadPoints: "課題" })} />,
+      );
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it("入力のある項目だけ表示する", () => {
+      const game = gameOf("completed", {
+        mvps: [
+          {
+            id: 1,
+            comment: "好投",
+            participant: { member: { name: "選手A" } },
+          },
+        ],
+        aiGoodPoints: "守備が良かった",
+      });
+      render(<GameHighlights game={game} />);
+
+      expect(screen.getByText("選手A")).toBeInTheDocument();
+      expect(screen.getByText("守備が良かった")).toBeInTheDocument();
+      expect(screen.queryByText("戦評")).not.toBeInTheDocument();
+    });
+  });
+
   describe("スコアボード", () => {
     it("イニングの得点がなければ表示しない", () => {
       const { container } = render(<ScoreBoard game={gameOf("completed")} />);
@@ -244,8 +272,9 @@ describe("終了した試合は、情報があるものだけ表示する", () =
       });
       const game = gameOf("completed", { gameMembers: [starter, substitute] });
       render(<GameResults game={game} />);
-      expect(screen.getByText(starter.member.name)).toBeInTheDocument();
-      expect(screen.getByText(substitute.member.name)).toBeInTheDocument();
+      // SP 用の一覧と PC 用の表の両方に出る
+      expect(screen.getAllByText(starter.member.name)).toHaveLength(2);
+      expect(screen.getAllByText(substitute.member.name)).toHaveLength(2);
     });
 
     it("打席がないベンチ選手は、打者成績に表示しない", () => {
@@ -270,8 +299,8 @@ describe("終了した試合は、情報があるものだけ表示する", () =
     it("得点圏の打席には印が付き、凡例が出る", () => {
       render(<GameResults game={withPlateAppearance(true)} />);
 
-      expect(screen.getByTitle("得点圏")).toBeInTheDocument();
-      expect(screen.getByText("（得点圏）")).toBeInTheDocument();
+      expect(screen.getAllByTitle("得点圏")).toHaveLength(2);
+      expect(screen.getAllByText("（得点圏）")).toHaveLength(2);
       expect(screen.getByText(/得点圏での打席/)).toBeInTheDocument();
     });
 

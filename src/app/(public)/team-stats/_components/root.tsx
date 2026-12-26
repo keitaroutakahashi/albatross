@@ -1,4 +1,7 @@
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { PageTitle } from "@/app/_components/ui/page-title";
+import { SEASON_REVIEW_PAGES } from "@/app/_constants/season-review";
 import { getSeasons } from "@/app/_features/seasons/api/get-seasons";
 import { getTeamStats } from "@/app/_features/team/api/get-team-stats";
 import { getCurrentSeason } from "@/app/_utils/date/date";
@@ -20,6 +23,19 @@ export const Root = async () => {
     <>
       <PageTitle title="TEAM STATS" subtitle="チーム成績" />
       <main className="py-6 px-3 flex flex-col gap-y-6">
+        <ul className="flex flex-wrap justify-end gap-x-4">
+          {SEASON_REVIEW_PAGES.map(({ season: reviewSeason, path }) => (
+            <li key={reviewSeason}>
+              <Link
+                href={path}
+                className="flex items-center text-sm font-bold underline underline-offset-4 hover:opacity-70"
+              >
+                {reviewSeason} シーズンまとめ
+                <ChevronRight aria-hidden className="size-4" />
+              </Link>
+            </li>
+          ))}
+        </ul>
         <TeamStatsView
           seasons={seasons}
           defaultSeason={season}

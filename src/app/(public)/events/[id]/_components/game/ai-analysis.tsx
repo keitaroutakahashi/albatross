@@ -4,12 +4,15 @@ import { SectionSubtitle } from "@/app/(public)/events/[id]/_components/game/sec
 
 type Props = {
   game: GameDetail;
+  /** 評価点をほかの場所（ハイライト）に表示するときに指定する */
+  hideGoodPoints?: boolean;
 };
 
-export const AIAnalysis = ({ game }: Props) => {
+export const AIAnalysis = ({ game, hideGoodPoints = false }: Props) => {
   // 終了した試合は、情報があるものだけを表示する
   const hideEmpty = game.event.status === "completed";
-  const showGoodPoints = !hideEmpty || !!game.aiGoodPoints?.trim();
+  const showGoodPoints =
+    !hideGoodPoints && (!hideEmpty || !!game.aiGoodPoints?.trim());
   const showBadPoints = !hideEmpty || !!game.aiBadPoints?.trim();
 
   if (!showGoodPoints && !showBadPoints) {

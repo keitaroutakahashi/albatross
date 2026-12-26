@@ -35,6 +35,35 @@
   /* 次の試合バーのドット（拡大縮小しながら点滅） */
   --animate-pulse-dot: pulse-dot 1.5s ease-in-out infinite;
 
+  /* シーズンまとめの紙吹雪と、カードを走る光 */
+  --animate-confetti: confetti-fall 6s linear infinite;
+  --animate-sheen: sheen 4.5s ease-in-out infinite;
+
+  @keyframes confetti-fall {
+    0% {
+      opacity: 0;
+      transform: translateY(0) rotate(0deg);
+    }
+    10%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(24rem) rotate(540deg);
+    }
+  }
+
+  @keyframes sheen {
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    55%,
+    100% {
+      transform: translateX(450%) skewX(-20deg);
+    }
+  }
+
   @keyframes pulse-dot {
     0%,
     100% {
