@@ -12,6 +12,8 @@ export const GameCard = ({ game }: Props) => {
     <li>
       <Link
         href={`/events/${game.eventId}`}
+        // 詳細の generateMetadata が DB を読むため、並んだカードの数だけ先読みさせない
+        prefetch={false}
         className="flex flex-col @content:flex-row border border-gray-300 rounded overflow-hidden hover:border-black transition cursor-pointer"
       >
         <GameCardHeader game={game} />

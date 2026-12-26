@@ -13,6 +13,8 @@ export const PracticeCard = ({ event, practice }: Props) => {
     <li>
       <Link
         href={`/events/${event.id}`}
+        // 詳細の generateMetadata が DB を読むため、並んだカードの数だけ先読みさせない
+        prefetch={false}
         className="flex flex-col @content:flex-row border border-gray-300 rounded overflow-hidden hover:border-black transition cursor-pointer"
       >
         <EventCardHeader date={event.date} label="練習" />
