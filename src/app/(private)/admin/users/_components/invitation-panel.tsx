@@ -7,8 +7,7 @@ import { Input } from "@/app/_components/shadcn/input";
 import { Spinner } from "@/app/_components/ui/spinner";
 
 type IssueResult =
-  | { ok: true; url: string; expiresAt: string }
-  | { ok: false; message: string };
+  { ok: true; url: string; expiresAt: string } | { ok: false; message: string };
 
 type Props = {
   /** 一般ユーザーはログインできないため、招待を発行しない */

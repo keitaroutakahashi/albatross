@@ -143,8 +143,7 @@ export const parseAtBats = (formData: FormData): Result => {
 };
 
 type StolenBasesResult =
-  | { success: true; stolenBases: number }
-  | { success: false; message: string };
+  { success: true; stolenBases: number } | { success: false; message: string };
 
 /** 盗塁数（その試合の合計）を検証する。未入力は 0 として扱う */
 export const parseStolenBases = (formData: FormData): StolenBasesResult => {
