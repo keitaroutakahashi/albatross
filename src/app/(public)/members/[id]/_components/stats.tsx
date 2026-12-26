@@ -30,6 +30,7 @@ import { PitchingStats } from "@/app/_features/stats/components/pitching-stats";
 import { RolePitching } from "@/app/_features/stats/components/role-pitching";
 import { formatSeason } from "@/app/_utils/season";
 import { BattingStats } from "@/app/(public)/members/[id]/_components/batting-stats";
+import { KeyStats } from "@/app/(public)/members/[id]/_components/key-stats";
 import { MvpGames } from "@/app/(public)/members/[id]/_components/mvp-games";
 import { PositionBatting } from "@/app/(public)/members/[id]/_components/position-batting";
 import { PositionGames } from "@/app/(public)/members/[id]/_components/position-games";
@@ -87,6 +88,8 @@ export const Stats = ({ memberId, seasons, initialStats }: Props) => {
           isPending && "opacity-50",
         )}
       >
+        <KeyStats stats={stats} />
+
         <MvpGames rows={stats.mvpGames} />
 
         <Tabs defaultValue="batting">

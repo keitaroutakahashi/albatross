@@ -2,6 +2,7 @@ import type { ColumnDef } from "@/app/_components/ui/data-table";
 import { formatEra } from "@/app/_utils/stats/era";
 import { formatInnings } from "@/app/_utils/stats/innings";
 import type { PitchingSummary } from "@/app/_utils/stats/pitching-summary";
+import { formatWhip } from "@/app/_utils/stats/whip";
 
 /** 通算・グラウンド別など、切り口ごとの投球成績表で共通の列（切り口の列は含まない） */
 export const pitchingColumns = <
@@ -25,9 +26,5 @@ export const pitchingColumns = <
   { key: "r", header: "失点", cell: (r) => r.runs },
   { key: "er", header: "自責点", cell: (r) => r.earnedRuns },
   { key: "era", header: "防御率", cell: (r) => formatEra(r.era) },
-  {
-    key: "whip",
-    header: "WHIP",
-    cell: (r) => (r.whip === null ? "-" : r.whip.toFixed(2)),
-  },
+  { key: "whip", header: "WHIP", cell: (r) => formatWhip(r.whip) },
 ];
