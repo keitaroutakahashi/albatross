@@ -8,8 +8,12 @@ const globalForPrisma = global as unknown as {
 };
 
 const createPrismaClient = () => {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  // 待機中の接続を残したまま Vercel の関数が一時停止すると、再開後に切断済みの接続を使って失敗する
+  const pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    // 同時に起動した関数がそれぞれプールを持つ。既定の 10 本では、DB の接続数の上限を超えた
+    max: 5,
+  });
+  // 待機中の接続を残したまま Vercel の関数が一時停止すると、DB の接続枠を使い続ける
   attachDatabasePool(pool);
 
   return new PrismaClient({
