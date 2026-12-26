@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ShareButton } from "@/app/_components/ui/line-share-button";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import { getSeasonReview } from "@/app/_features/season-review/api/get-season-review";
 import { formatAsMMDDWithDot } from "@/app/_utils/date/date";
 import { formatSeason } from "@/app/_utils/season";
@@ -34,8 +34,8 @@ export const Root = async () => {
           <ul className="flex flex-col gap-3">
             {memorableGames.map(({ label, game, score }) => (
               <li key={label}>
-                <Link
-                  href={`/events/${game.eventId}`}
+                <EventLink
+                  eventId={game.eventId}
                   className="flex items-center justify-between gap-x-3 rounded-xl border border-amber-300/60 bg-linear-to-r from-white/15 to-white/5 px-4 py-3 text-white hover:from-white/25"
                 >
                   <div>
@@ -50,7 +50,7 @@ export const Root = async () => {
                   <p className="font-(family-name:--font-roboto) text-3xl font-black whitespace-nowrap tabular-nums">
                     {score.team}-{score.opponent}
                   </p>
-                </Link>
+                </EventLink>
               </li>
             ))}
           </ul>

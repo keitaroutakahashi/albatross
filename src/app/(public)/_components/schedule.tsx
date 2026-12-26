@@ -5,6 +5,7 @@ import {
   getRecentCompletedEvents,
   type RecentEvent,
 } from "@/app/_features/events/api/get-events";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import {
   formatAsDayName,
   formatAsMMDDWithDot,
@@ -19,7 +20,6 @@ const DISPLAY_COUNT = 3;
 const getEventInfo = (event: RecentEvent) => {
   if (event.game) {
     return {
-      href: `/events/${event.id}` as const,
       subtitle: event.game.league?.name ?? "",
       title: `vs ${event.game.opponent?.name ?? "未定"}`,
       groundName: event.game.ground?.name,
@@ -28,7 +28,6 @@ const getEventInfo = (event: RecentEvent) => {
 
   if (event.practice) {
     return {
-      href: `/events/${event.id}` as const,
       subtitle: "",
       title: "練習",
       groundName: event.practice.ground?.name,
@@ -103,12 +102,12 @@ export const Schedule = async () => {
 
           return (
             <li key={event.id} className="border-b border-gray-200">
-              <Link
-                href={info.href}
+              <EventLink
+                eventId={event.id}
                 className="group flex flex-col gap-y-1 px-2 py-4 transition-colors hover:bg-gray-50 md:flex-row md:items-center md:gap-x-6"
               >
                 {content}
-              </Link>
+              </EventLink>
             </li>
           );
         })}

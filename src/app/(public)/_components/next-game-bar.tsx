@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import { getUpcomingGame } from "@/app/_features/games/api/get-games";
 import {
   formatAsDayName,
@@ -59,8 +59,8 @@ export const NextGameBar = async () => {
         <div className="basis-full" />
 
         {/* 対戦カード全体を試合詳細への導線にする */}
-        <Link
-          href={`/events/${game.eventId}`}
+        <EventLink
+          eventId={game.eventId}
           className="group flex items-center gap-x-3 border-b border-white/40 py-1.5 pl-4 pr-3 transition-colors"
         >
           {/* Albatross は常に左側に固定する */}
@@ -79,7 +79,7 @@ export const NextGameBar = async () => {
             aria-hidden
             className="size-4 transition-transform group-hover:translate-x-0.5"
           />
-        </Link>
+        </EventLink>
 
         {/* 3 段目に送る */}
         <div className="basis-full" />

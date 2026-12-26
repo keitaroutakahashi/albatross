@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { SubSectionGroup } from "@/app/_components/ui/sub-section-group";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import type { MvpGameRow } from "@/app/_features/members/api/get-member-stats";
 
 type Props = {
@@ -19,8 +19,8 @@ export const MvpGames = ({ rows }: Props) => (
         <ul className="border-t">
           {rows.map((row) => (
             <li key={row.eventId}>
-              <Link
-                href={`/events/${row.eventId}`}
+              <EventLink
+                eventId={row.eventId}
                 className="block border-b p-3 text-sm hover:opacity-70"
               >
                 <span className="flex items-center justify-between gap-3">
@@ -34,7 +34,7 @@ export const MvpGames = ({ rows }: Props) => (
                     {row.comment}
                   </span>
                 )}
-              </Link>
+              </EventLink>
             </li>
           ))}
         </ul>

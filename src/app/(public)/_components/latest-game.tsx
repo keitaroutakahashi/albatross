@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Button } from "@/app/_components/shadcn/button";
 import { InitialIcon } from "@/app/_components/ui/initial-icon";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import {
   type GameWithRelations,
   getLatestCompletedGame,
@@ -119,7 +119,7 @@ export const LatestGame = async () => {
             variant="outline"
             className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
           >
-            <Link href={`/events/${game.eventId}`}>試合結果を見る</Link>
+            <EventLink eventId={game.eventId}>試合結果を見る</EventLink>
           </Button>
         </div>
       </div>
