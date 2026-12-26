@@ -1,3 +1,4 @@
+import { statsMemberWhere } from "@/app/_features/members/api/member-filter";
 import type { MemberStatsBase } from "@/app/_features/members/utils/ranking";
 import { resolvePitchingDecision } from "@/app/_utils/stats/pitching-decision";
 import {
@@ -56,7 +57,7 @@ type MemberAccumulator = MemberStatsBase & {
 /**
  * 指定シーズンの選手ごとの投球成績を取得する。leagueId を指定すると、そのリーグの試合だけに絞る。
  * 規定投球回の基準になる試合数（gameCount）も、絞り込んだ試合の数になる。
- * 集計対象は「終了した公式戦」かつ「現役の正規メンバー」（getPitchingLeaders と同一条件）。
+ * 集計対象は「終了した公式戦」かつ「退団者を含む正規メンバー」（getPitchingLeaders と同一条件）。
  * 登板記録が 0 の選手は結果から除外する。
  */
 export const getPitchingStats = async (
@@ -75,7 +76,7 @@ export const getPitchingStats = async (
       where: {
         gameMember: {
           game: gameWhere,
-          member: { category: "regular", isActive: true },
+          member: statsMemberWhere,
         },
       },
       include: {

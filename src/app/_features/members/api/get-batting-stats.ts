@@ -1,3 +1,4 @@
+import { statsMemberWhere } from "@/app/_features/members/api/member-filter";
 import type { MemberStatsBase } from "@/app/_features/members/utils/ranking";
 import {
   type BattingPlateAppearance,
@@ -67,7 +68,7 @@ type MemberAccumulator = MemberStatsBase & {
 /**
  * 指定シーズンの選手ごとの打撃成績を取得する。leagueId を指定すると、そのリーグの試合だけに絞る。
  * 規定打席の基準になる試合数（gameCount）も、絞り込んだ試合の数になる。
- * 集計対象は「終了した公式戦」かつ「現役の正規メンバー」（getBattingLeaders と同一条件）。
+ * 集計対象は「終了した公式戦」かつ「退団者を含む正規メンバー」（getBattingLeaders と同一条件）。
  * 打席数が 0 の選手は結果から除外する。
  */
 export const getBattingStats = async (
@@ -85,7 +86,7 @@ export const getBattingStats = async (
     prisma.gameMember.findMany({
       where: {
         game: gameWhere,
-        member: { category: "regular", isActive: true },
+        member: statsMemberWhere,
       },
       include: {
         member: true,

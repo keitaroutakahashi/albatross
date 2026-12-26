@@ -1,3 +1,4 @@
+import { statsMemberWhere } from "@/app/_features/members/api/member-filter";
 import type { MemberStatsBase } from "@/app/_features/members/utils/ranking";
 import { calculateAttendanceRate } from "@/app/_utils/stats/attendance";
 import prisma from "@/lib/prisma";
@@ -23,7 +24,7 @@ export type ContributionStatsResult = {
 /**
  * 指定シーズンの選手ごとの出席率・MVP 数を取得する。
  * 出席率の分母は「終了したすべてのイベント（試合・練習）」で、公式戦に限らない。
- * 集計対象は「現役の正規メンバー」（getBattingStats と同一条件）。
+ * 集計対象は「退団者を含む正規メンバー」（getBattingStats と同一条件）。
  * 1 度も出席していない選手は結果から除外する。
  */
 export const getContributionStats = async (
@@ -45,7 +46,7 @@ export const getContributionStats = async (
       },
     }),
     prisma.member.findMany({
-      where: { category: "regular", isActive: true },
+      where: statsMemberWhere,
       select: { id: true, name: true, uniformNumber: true },
     }),
   ]);
