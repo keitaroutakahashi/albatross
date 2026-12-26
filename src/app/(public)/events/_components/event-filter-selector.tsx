@@ -14,7 +14,7 @@ import {
   EVENT_TYPE_LABELS,
   parseEventType,
 } from "@/app/_features/events/utils/event-type";
-import { formatSeason } from "@/app/_utils/season";
+import { formatSeason, parseSeason } from "@/app/_utils/season";
 import { EventType } from "@/generated/prisma/enums";
 import type { SeasonModel } from "@/generated/prisma/models/Season";
 
@@ -32,7 +32,8 @@ export function EventFilterSelector({ seasons, defaultSeason }: Props) {
   const [isPending, startTransition] = useTransition();
   useNavigationProgressWhile(isPending);
 
-  const currentSeason = searchParams.get("season") ?? String(defaultSeason);
+  const currentSeason =
+    parseSeason(searchParams.get("season") ?? undefined) ?? defaultSeason;
   const currentType =
     parseEventType(searchParams.get("type") ?? undefined) ?? ALL_TYPES;
 

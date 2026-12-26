@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 };
 
 type Props = {
-  searchParams: Promise<{ season?: string; type?: string }>;
+  searchParams: Promise<{ season?: string | string[]; type?: string }>;
 };
 
 export default async function Page({ searchParams }: Props) {
