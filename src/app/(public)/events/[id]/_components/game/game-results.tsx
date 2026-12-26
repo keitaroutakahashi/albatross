@@ -2,6 +2,7 @@ import { SectionGroup } from "@/app/_components/ui/section-group";
 import { SubSectionGroup } from "@/app/_components/ui/sub-section-group";
 import type { GameDetail } from "@/app/_features/games/api/get-games";
 import { ScoringPositionLegend } from "@/app/(public)/events/[id]/_components/game/at-bat-result-badge";
+import { BatterResultList } from "@/app/(public)/events/[id]/_components/game/batter-result-list";
 import { GamePitchers } from "@/app/(public)/events/[id]/_components/game/game-pitchers";
 import { ResultsTableHeader } from "@/app/(public)/events/[id]/_components/game/results-table-header";
 import { ResultsTableRow } from "@/app/(public)/events/[id]/_components/game/results-table-row";
@@ -51,7 +52,10 @@ export const GameResults = ({ game }: Props) => {
     <SectionGroup title="個人成績">
       <div className="space-y-8">
         <SubSectionGroup title="打者成績">
-          <div className="overflow-x-auto">
+          <div className="md:hidden">
+            <BatterResultList batters={batters} />
+          </div>
+          <div className="hidden overflow-x-auto md:block">
             <table className="text-sm @content:text-base border-collapse w-full @content:table-fixed">
               <ResultsTableHeader inningCount={inningCount} />
               <tbody>

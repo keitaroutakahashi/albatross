@@ -11,6 +11,7 @@ import {
 import { getMembersByPosition } from "@/app/_features/members/utils/position";
 import { WeatherIcon } from "@/app/_features/weather/components/weather-icon/weather-icon";
 import { resolvePitchingDecision } from "@/app/_utils/stats/pitching-decision";
+import { MvpList } from "@/app/(public)/events/[id]/_components/game/mvp-list";
 
 type TableRowProps = {
   label: string;
@@ -74,7 +75,8 @@ export const GameInfo = ({ game }: Props) => {
     { label: "捕手", value: names(catchers) },
   ]);
 
-  const showMvp = isScheduled || game.mvps.length > 0;
+  // 終了した試合の MVP は、ハイライトに表示する
+  const showMvp = !hideEmpty && (isScheduled || game.mvps.length > 0);
   const showGround = !hideEmpty || game.ground !== null;
   const showWeather = !hideEmpty || game.gameWeather !== null;
   const showVideo = !!game.videoUrl;
@@ -97,22 +99,7 @@ export const GameInfo = ({ game }: Props) => {
     <SectionGroup title="試合情報">
       {showMvp && (
         <SubSectionGroup title="MVP">
-          {!isScheduled && (
-            <ul className="border-t">
-              {game.mvps.map((mvp) => (
-                <li key={mvp.id} className="border-b p-3">
-                  <p className="text-sm font-semibold">
-                    {mvp.participant.member.name}
-                  </p>
-                  {mvp.comment && (
-                    <p className="mt-1 whitespace-pre-wrap text-sm text-gray-700">
-                      {mvp.comment}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
+          {!isScheduled && <MvpList mvps={game.mvps} />}
         </SubSectionGroup>
       )}
 

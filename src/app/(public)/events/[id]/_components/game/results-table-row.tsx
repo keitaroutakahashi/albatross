@@ -3,9 +3,8 @@ import type { GameDetail } from "@/app/_features/games/api/get-games";
 import {
   formatAtBatResult,
   getResultColorClass,
-  hitResults,
-  nonAtBatResults,
 } from "@/app/_features/games/utils/at-bat-result";
+import { summarizeBatting } from "@/app/_utils/stats/batting-summary";
 import { AtBatResultBadge } from "@/app/(public)/events/[id]/_components/game/at-bat-result-badge";
 
 type Props = {
@@ -15,12 +14,7 @@ type Props = {
 
 export const ResultsTableRow = ({ gameMember, inningCount }: Props) => {
   const pas = gameMember.plateAppearances;
-  const atBats = pas.filter(
-    (pa) => !nonAtBatResults.includes(pa.result),
-  ).length;
-  const hits = pas.filter((pa) => hitResults.includes(pa.result)).length;
-  const rbi = pas.reduce((sum, pa) => sum + pa.rbi, 0);
-  const homeRuns = pas.filter((pa) => pa.result === "homeRun").length;
+  const { atBats, hits, rbi, homeRuns } = summarizeBatting(pas);
 
   // イニング別の打席結果マップ（同一イニング複数打席対応）
   const inningResultMap = new Map<
