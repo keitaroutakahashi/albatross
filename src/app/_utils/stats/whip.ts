@@ -26,3 +26,9 @@ export const calculateWhip = ({
 
   return (walks + hitsAllowed) / (outs / OUTS_PER_INNING);
 };
+
+export const formatWhip = (whip: number | null, fallback = "-"): string => {
+  if (whip === null) return fallback;
+
+  return whip.toFixed(2);
+};
