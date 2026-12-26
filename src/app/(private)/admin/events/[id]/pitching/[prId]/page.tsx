@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { sortMembersForSelect } from "@/app/_features/members/utils/member-order";
 import { formatMemberLabel } from "@/app/_utils/uniform-number";
 import {
   deletePitchingResult,
@@ -12,7 +13,6 @@ import {
   getPitchingResult,
 } from "@/app/(private)/admin/_data/game";
 import { parseId } from "@/app/(private)/admin/_utils/id";
-import { sortMembersForSelect } from "@/app/(private)/admin/_utils/member-order";
 import { PitchingResultForm } from "@/app/(private)/admin/events/[id]/_components/pitching-result-form";
 
 export const metadata: Metadata = {

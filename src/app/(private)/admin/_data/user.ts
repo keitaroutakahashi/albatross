@@ -1,5 +1,5 @@
+import { sortMembersForSelect } from "@/app/_features/members/utils/member-order";
 import { requireAccess } from "@/app/(private)/admin/_utils/auth";
-import { sortMembersForSelect } from "@/app/(private)/admin/_utils/member-order";
 import prisma from "@/lib/prisma";
 
 export const getUserList = async () => {

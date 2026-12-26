@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { BattingStats } from "@/app/(public)/_components/batting-stats";
 import { Hero } from "@/app/(public)/_components/hero";
 import { LatestGame } from "@/app/(public)/_components/latest-game";
+import { Root as MyPageRoot } from "@/app/(public)/_components/my-page/root";
 import { NextGameBar } from "@/app/(public)/_components/next-game-bar";
 import { PitchingStats } from "@/app/(public)/_components/pitching-stats";
 import { Schedule } from "@/app/(public)/_components/schedule";
@@ -22,6 +23,8 @@ export default function Page() {
         </div>
         <NextGameBar />
       </div>
+      {/* Suspense で囲むと中身が後から差し込まれ、下の内容がずれることがあるため囲まない */}
+      <MyPageRoot />
       <Suspense fallback={null}>
         <SeasonBanner />
       </Suspense>

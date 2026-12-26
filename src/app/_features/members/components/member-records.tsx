@@ -1,7 +1,7 @@
 import { ChevronRight, Flame, Trophy } from "lucide-react";
-import Link from "next/link";
 import { SectionGroup } from "@/app/_components/ui/section-group";
 import { Sheen } from "@/app/_components/ui/sheen";
+import { EventLink } from "@/app/_features/events/components/event-link";
 import type { MemberRecordsResult } from "@/app/_features/members/api/get-member-records";
 import type {
   AchievedMilestone,
@@ -39,8 +39,8 @@ const Achievement = ({
   date,
   opponentName,
 }: NonNullable<MemberRecordsResult["achievement"]>) => (
-  <Link
-    href={`/events/${eventId}`}
+  <EventLink
+    eventId={eventId}
     className="group relative flex items-center gap-x-3 overflow-hidden rounded-xl bg-linear-to-r from-amber-200 via-amber-300 to-amber-500 px-4 py-3 text-primary"
   >
     <Sheen />
@@ -61,7 +61,7 @@ const Achievement = ({
       aria-hidden
       className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
     />
-  </Link>
+  </EventLink>
 );
 
 const Upcoming = ({ stat, target, current, remaining }: UpcomingMilestone) => (

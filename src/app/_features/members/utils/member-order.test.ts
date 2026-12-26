@@ -1,7 +1,7 @@
 import {
   sortMembersByUniformNumber,
   sortMembersForSelect,
-} from "@/app/(private)/admin/_utils/member-order";
+} from "@/app/_features/members/utils/member-order";
 
 const member = (
   uniformNumber: string | null,
