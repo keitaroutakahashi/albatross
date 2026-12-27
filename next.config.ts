@@ -17,8 +17,31 @@ const codeInspectorRules = Object.fromEntries(
   ),
 );
 
+// script-src は指定しない。静的に生成するページでは nonce を使えず、
+// Next.js とトップのインラインスクリプトが動かなくなるため
+const contentSecurityPolicy = [
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   typedRoutes: true,
+  headers: () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: contentSecurityPolicy },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        {
+          key: "Permissions-Policy",
+          value: "camera=(), geolocation=(), microphone=()",
+        },
+      ],
+    },
+  ],
   turbopack: {
     rules: codeInspectorRules,
   },
