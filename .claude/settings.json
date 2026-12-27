@@ -29,6 +29,7 @@
       "mcp__chrome-devtools__emulate",
       "mcp__chrome-devtools__hover"
     ],
+    "ask": ["Bash(pnpm *:production*--apply*)"],
     "deny": [
       "Bash(sudo:*)",
       "Bash(rm:*)",
