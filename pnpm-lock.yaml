@@ -195,7 +195,7 @@ importers:
         version: 4.3.5
       '@vercel/functions':
         specifier: 4.0.8
-        version: 4.0.8(ws@8.22.2)
+        version: 4.0.8(ws@8.23.4)
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -3996,8 +3996,8 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
-  ws@8.22.2:
-    resolution: {integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4114,7 +4114,7 @@ snapshots:
       chalk: 4.1.1
       launch-ide: 1.4.10
       portfinder: 1.0.38(supports-color@7.2.0)
-      ws: 8.22.2
+      ws: 8.23.4
     optionalDependencies:
       node-pty: 1.1.0
     transitivePeerDependencies:
@@ -6178,11 +6178,11 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@vercel/functions@4.0.8(ws@8.22.2)':
+  '@vercel/functions@4.0.8(ws@8.23.4)':
     dependencies:
       '@vercel/oidc': 6.0.8
     optionalDependencies:
-      ws: 8.22.2
+      ws: 8.23.4
 
   '@vercel/oidc@6.0.8':
     dependencies:
@@ -7502,7 +7502,7 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  ws@8.22.2: {}
+  ws@8.23.4: {}
 
   xdg-app-paths@5.1.0:
     dependencies:
