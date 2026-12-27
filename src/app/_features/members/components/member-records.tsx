@@ -3,35 +3,14 @@ import { SectionGroup } from "@/app/_components/ui/section-group";
 import { Sheen } from "@/app/_components/ui/sheen";
 import { EventLink } from "@/app/_features/events/components/event-link";
 import type { MemberRecordsResult } from "@/app/_features/members/api/get-member-records";
-import type {
-  AchievedMilestone,
-  MilestoneStat,
-  UpcomingMilestone,
-} from "@/app/_utils/stats/milestones";
+import { MilestoneCard } from "@/app/_features/records/components/milestone-card";
+import { formatMilestone } from "@/app/_features/records/utils/milestone-label";
 import type { StreakType } from "@/app/_utils/stats/streaks";
-
-/** 記録の呼び方と、残りを数えるときの単位 */
-const STAT_LABEL: Record<MilestoneStat, { name: string; unit: string }> = {
-  hits: { name: "安打", unit: "本" },
-  homeRuns: { name: "本塁打", unit: "本" },
-  rbi: { name: "打点", unit: "打点" },
-  stolenBases: { name: "盗塁", unit: "個" },
-  strikeouts: { name: "奪三振", unit: "個" },
-  games: { name: "試合出場", unit: "試合" },
-};
 
 const STREAK_LABEL: Record<StreakType, string> = {
   hit: "連続安打",
   onBase: "連続出塁",
 };
-
-const formatMilestone = ({
-  stat,
-  target,
-}: Pick<AchievedMilestone, "stat" | "target">) =>
-  target === 1
-    ? `初${STAT_LABEL[stat].name}`
-    : `通算 ${target} ${STAT_LABEL[stat].name}`;
 
 const Achievement = ({
   milestones,
@@ -62,27 +41,6 @@ const Achievement = ({
       className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
     />
   </EventLink>
-);
-
-const Upcoming = ({ stat, target, current, remaining }: UpcomingMilestone) => (
-  <li className="flex-1 rounded-lg border border-gray-200 bg-white p-3">
-    <p className="flex items-baseline justify-between gap-x-2 text-sm">
-      <span className="font-bold">{formatMilestone({ stat, target })}まで</span>
-      <span className="whitespace-nowrap">
-        あと <span className="text-xl font-bold tabular-nums">{remaining}</span>{" "}
-        {STAT_LABEL[stat].unit}
-      </span>
-    </p>
-    <span
-      aria-hidden
-      className="mt-2 block h-2 overflow-hidden rounded-full bg-gray-200"
-    >
-      <span
-        className="block h-full rounded-full bg-secondary"
-        style={{ width: `${(current / target) * 100}%` }}
-      />
-    </span>
-  </li>
 );
 
 type Props = {
@@ -119,7 +77,7 @@ export const MemberRecords = ({ records }: Props) => {
         {upcoming.length > 0 && (
           <ul className="flex flex-col gap-3 md:flex-row">
             {upcoming.map((milestone) => (
-              <Upcoming key={milestone.stat} {...milestone} />
+              <MilestoneCard key={milestone.stat} milestone={milestone} />
             ))}
           </ul>
         )}

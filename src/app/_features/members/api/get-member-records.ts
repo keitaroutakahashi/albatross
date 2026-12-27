@@ -1,13 +1,12 @@
 import { statsMemberWhere } from "@/app/_features/members/api/member-filter";
 import { formatAsYYYYMMDDWithDot } from "@/app/_utils/date/date";
-import { summarizeBatting } from "@/app/_utils/stats/batting-summary";
 import {
   type AchievedMilestone,
   getAchievedMilestones,
   getUpcomingMilestones,
-  type RecordTotals,
   type UpcomingMilestone,
 } from "@/app/_utils/stats/milestones";
+import { summarizeRecordTotals } from "@/app/_utils/stats/record-totals";
 import { getCurrentStreaks, type Streak } from "@/app/_utils/stats/streaks";
 import prisma from "@/lib/prisma";
 
@@ -39,10 +38,18 @@ const getAppearances = (memberId: number) =>
       plateAppearances: {
         select: { result: true, rbi: true, isScoringPosition: true },
       },
-      pitchingResult: { select: { strikeouts: true } },
+      pitchingResult: {
+        select: {
+          inningsPitched: true,
+          partialOuts: true,
+          strikeouts: true,
+          isResponsible: true,
+        },
+      },
       game: {
         select: {
           eventId: true,
+          result: true,
           opponent: { select: { name: true } },
           event: { select: { date: true } },
         },
@@ -53,26 +60,6 @@ const getAppearances = (memberId: number) =>
       { game: { gameNumber: "asc" } },
     ],
   });
-
-type Appearance = Awaited<ReturnType<typeof getAppearances>>[number];
-
-const toTotals = (appearances: Appearance[]): RecordTotals => {
-  const { hits, homeRuns, rbi } = summarizeBatting(
-    appearances.flatMap((a) => a.plateAppearances),
-  );
-
-  return {
-    hits,
-    homeRuns,
-    rbi,
-    stolenBases: appearances.reduce((sum, a) => sum + a.stolenBases, 0),
-    strikeouts: appearances.reduce(
-      (sum, a) => sum + (a.pitchingResult?.strikeouts ?? 0),
-      0,
-    ),
-    games: appearances.length,
-  };
-};
 
 /**
  * 選手の節目と連続記録を取得する。
@@ -86,9 +73,9 @@ export const getMemberRecords = async (
 
   if (!latest) return { achievement: null, streaks: [], upcoming: [] };
 
-  const totals = toTotals(appearances);
+  const totals = summarizeRecordTotals(appearances);
   const milestones = getAchievedMilestones(
-    toTotals(appearances.slice(0, -1)),
+    summarizeRecordTotals(appearances.slice(0, -1)),
     totals,
   );
 
