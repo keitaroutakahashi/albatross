@@ -1,12 +1,17 @@
 import { fetchBattingStats } from "@/app/_actions/fetch-batting-stats";
+import { fetchMemberStats } from "@/app/_actions/fetch-member-stats";
 import { fetchMyStats } from "@/app/_actions/fetch-my-stats";
 import { fetchPitchingStats } from "@/app/_actions/fetch-pitching-stats";
 import { getBattingStats } from "@/app/_features/members/api/get-batting-stats";
+import { getMemberStats } from "@/app/_features/members/api/get-member-stats";
 import { getMyStats } from "@/app/_features/members/api/get-my-stats";
 import { getPitchingStats } from "@/app/_features/members/api/get-pitching-stats";
 
 vi.mock("@/app/_features/members/api/get-batting-stats", () => ({
   getBattingStats: vi.fn(),
+}));
+vi.mock("@/app/_features/members/api/get-member-stats", () => ({
+  getMemberStats: vi.fn(),
 }));
 vi.mock("@/app/_features/members/api/get-my-stats", () => ({
   getMyStats: vi.fn(),
@@ -43,6 +48,22 @@ describe.each([
       await action("2026", bad);
       expect(api).toHaveBeenCalledWith("2026", undefined);
     }
+  });
+});
+
+describe("fetchMemberStats", () => {
+  it("選手の ID と年度をそのまま渡す", async () => {
+    await fetchMemberStats(3, "2026");
+
+    expect(getMemberStats).toHaveBeenCalledWith(3, "2026");
+  });
+
+  it("公開エンドポイントのため、整数でない ID では取得しない", async () => {
+    for (const bad of [1.5, Number.NaN, "3", { gt: 0 }, undefined]) {
+      await expect(fetchMemberStats(bad as never, "all")).rejects.toThrow();
+    }
+
+    expect(getMemberStats).not.toHaveBeenCalled();
   });
 });
 
