@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { InvitationPanel } from "@/app/(private)/admin/users/_components/invitation-panel";
 
 const issue = vi.fn();
@@ -49,6 +49,12 @@ describe("InvitationPanel", () => {
       );
       fireEvent.click(screen.getByRole("button", { name: /^招待リンクを/ }));
       await screen.findByLabelText("招待リンク");
+      // リンクが出た直後は、ボタンがまだ処理中で押せないことがある
+      await waitFor(() =>
+        expect(
+          screen.getByRole("button", { name: "招待リンクを再発行" }),
+        ).toBeEnabled(),
+      );
       confirm.mockClear().mockReturnValue(false);
 
       clickReissue();
@@ -79,5 +85,25 @@ describe("InvitationPanel", () => {
 
     expect(await screen.findByLabelText("招待リンク")).toBeInTheDocument();
     expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("自分のリンクを再発行するときは、締め出されないよう、画面を閉じないことも確認する", () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    const { rerender } = render(
+      <InvitationPanel canSignIn passkeyCount={1} issue={issue} />,
+    );
+    clickReissue();
+    expect(confirm).toHaveBeenLastCalledWith(
+      expect.not.stringContaining("この画面を閉じないでください"),
+    );
+
+    rerender(
+      <InvitationPanel canSignIn isSelf passkeyCount={1} issue={issue} />,
+    );
+    clickReissue();
+    expect(confirm).toHaveBeenLastCalledWith(
+      expect.stringMatching(/あなた自身.*この画面を閉じないでください/),
+    );
+    expect(issue).not.toHaveBeenCalled();
   });
 });

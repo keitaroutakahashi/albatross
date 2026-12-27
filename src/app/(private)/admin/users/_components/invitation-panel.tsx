@@ -13,6 +13,8 @@ type Props = {
   /** 一般ユーザーはログインできないため、招待を発行しない */
   canSignIn: boolean;
   passkeyCount: number;
+  /** ログイン中のユーザー自身の画面か */
+  isSelf?: boolean;
   issue: () => Promise<IssueResult>;
 };
 
@@ -23,7 +25,12 @@ const dateTimeFormat = new Intl.DateTimeFormat("ja-JP", {
 });
 
 /** パスキー登録用の招待リンクの発行。リンクは発行直後にしか表示できない（DB にはハッシュしか残らない） */
-export const InvitationPanel = ({ canSignIn, passkeyCount, issue }: Props) => {
+export const InvitationPanel = ({
+  canSignIn,
+  passkeyCount,
+  isSelf = false,
+  issue,
+}: Props) => {
   const [result, setResult] = useState<IssueResult>();
   const [copied, setCopied] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -50,7 +57,15 @@ export const InvitationPanel = ({ canSignIn, passkeyCount, issue }: Props) => {
     if (
       reissue &&
       !window.confirm(
-        "招待リンクを再発行すると、このユーザーの以前のリンク・登録済みのパスキー・現在のログインはすべて無効になり、新しいリンクから登録し直すまでログインできません。再発行しますか？",
+        [
+          `招待リンクを再発行すると、${isSelf ? "あなた自身" : "このユーザー"}の以前のリンク・登録済みのパスキー・現在のログインはすべて無効になり、新しいリンクから登録し直すまでログインできません。`,
+          // 自分のログインも消えるため、画面を閉じるとリンクを見直せず、管理画面に入れなくなる
+          isSelf &&
+            "リンクは一度しか表示されないため、登録し直すまで、この画面を閉じないでください。",
+          "再発行しますか？",
+        ]
+          .filter(Boolean)
+          .join(""),
       )
     ) {
       return;
