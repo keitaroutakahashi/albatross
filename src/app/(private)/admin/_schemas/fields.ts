@@ -19,6 +19,12 @@ export const optionalText = (max = 100) =>
     .optional()
     .transform((v) => v ?? null);
 
+/** 外部サイトの URL。リンクとして出力するため、http(s) 以外は受け付けない */
+export const httpUrl = z.url({
+  protocol: /^https?$/,
+  error: "http:// または https:// で始まる URL を入力してください",
+});
+
 /** 整数。FormData は文字列なので、未入力が 0 に変換されないよう先に空判定する */
 export const requiredInt = (min: number, max: number) =>
   z

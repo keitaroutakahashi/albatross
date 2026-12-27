@@ -49,7 +49,7 @@ describe("groundSchema", () => {
 
   it("URL 形式でなければエラーにする", () => {
     expect(errorsOf(groundSchema.safeParse({ ...valid, url: "foo" }))).toEqual({
-      url: "URL の形式で入力してください",
+      url: "http:// または https:// で始まる URL を入力してください",
     });
   });
 });

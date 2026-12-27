@@ -8,6 +8,7 @@ vi.mock("@/lib/prisma", () => ({
     user: { findUnique: vi.fn() },
     invitation: { findUnique: vi.fn(), deleteMany: vi.fn(), create: vi.fn() },
     session: { deleteMany: vi.fn() },
+    passkey: { deleteMany: vi.fn() },
     $transaction: vi.fn(),
   },
 }));
@@ -55,6 +56,24 @@ describe("issueInvitation", () => {
     expect(saved.tokenHash).toBe(hashToken(token));
     expect(saved).not.toHaveProperty("token");
     expect(prisma.$transaction).toHaveBeenCalled();
+  });
+
+  it("失くした端末からログインできないよう、登録済みのパスキーも同じトランザクションで消す", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValue({
+      role: "operator",
+    } as never);
+    const deletePasskeys = Symbol("deletePasskeys");
+    vi.mocked(prisma.passkey.deleteMany).mockReturnValue(
+      deletePasskeys as never,
+    );
+    await issueInvitation(5);
+
+    expect(prisma.passkey.deleteMany).toHaveBeenCalledWith({
+      where: { userId: 5 },
+    });
+    expect(prisma.$transaction).toHaveBeenCalledWith(
+      expect.arrayContaining([deletePasskeys]),
+    );
   });
 });
 

@@ -13,6 +13,8 @@ type Props = {
   /** 一般ユーザーはログインできないため、招待を発行しない */
   canSignIn: boolean;
   passkeyCount: number;
+  /** ログイン中のユーザー自身の画面か */
+  isSelf?: boolean;
   issue: () => Promise<IssueResult>;
 };
 
@@ -23,7 +25,12 @@ const dateTimeFormat = new Intl.DateTimeFormat("ja-JP", {
 });
 
 /** パスキー登録用の招待リンクの発行。リンクは発行直後にしか表示できない（DB にはハッシュしか残らない） */
-export const InvitationPanel = ({ canSignIn, passkeyCount, issue }: Props) => {
+export const InvitationPanel = ({
+  canSignIn,
+  passkeyCount,
+  isSelf = false,
+  issue,
+}: Props) => {
   const [result, setResult] = useState<IssueResult>();
   const [copied, setCopied] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -36,14 +43,29 @@ export const InvitationPanel = ({ canSignIn, passkeyCount, issue }: Props) => {
     );
   }
 
-  const registered = passkeyCount > 0;
+  // passkeyCount は画面を開いたときの値のまま変わらないため、発行したあとは使わない。
+  // 本人がリンクから登録を済ませたかどうかも、この画面では分からない
+  const issued = result?.ok === true;
+  const reissue = passkeyCount > 0 || issued;
+
+  const registeredStatus =
+    passkeyCount > 0 ? `登録済み（${passkeyCount} 件）` : "未登録";
+  const passkeyStatus = issued ? "登録待ち" : registeredStatus;
 
   const handleIssue = () => {
-    // 再発行は既存のログインを失効させるため、登録済みのユーザーには確認を挟む
+    // 再発行はパスキーと既存のログインを失効させるため、確認を挟む
     if (
-      registered &&
+      reissue &&
       !window.confirm(
-        "招待リンクを再発行すると、このユーザーの現在のログインはすべて無効になります。再発行しますか？",
+        [
+          `招待リンクを再発行すると、${isSelf ? "あなた自身" : "このユーザー"}の以前のリンク・登録済みのパスキー・現在のログインはすべて無効になり、新しいリンクから登録し直すまでログインできません。`,
+          // 自分のログインも消えるため、画面を閉じるとリンクを見直せず、管理画面に入れなくなる
+          isSelf &&
+            "リンクは一度しか表示されないため、登録し直すまで、この画面を閉じないでください。",
+          "再発行しますか？",
+        ]
+          .filter(Boolean)
+          .join(""),
       )
     ) {
       return;
@@ -64,19 +86,18 @@ export const InvitationPanel = ({ canSignIn, passkeyCount, issue }: Props) => {
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-bold">パスキー</p>
-          <p className="text-xs text-muted-foreground">
-            {registered ? `登録済み（${passkeyCount} 件）` : "未登録"}
-          </p>
+          <p className="text-xs text-muted-foreground">{passkeyStatus}</p>
         </div>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          disabled={isPending}
+          // 自分に発行するとログインが消える。もう一度押すとログイン画面へ移り、リンクを見直せなくなる
+          disabled={isPending || (isSelf && issued)}
           onClick={handleIssue}
         >
           {isPending ? <Spinner /> : <LinkIcon />}
-          {registered ? "招待リンクを再発行" : "招待リンクを発行"}
+          {reissue ? "招待リンクを再発行" : "招待リンクを発行"}
         </Button>
       </div>
 

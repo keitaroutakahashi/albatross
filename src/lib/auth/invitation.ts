@@ -9,7 +9,8 @@ export const INVITATION_TTL_MS = 3 * DAY_MS;
 
 /**
  * パスキー登録用の招待を発行する。再発行すると未使用の招待は無効になる。
- * 端末の紛失に備え、そのユーザーの既存セッションもすべて失効させる。
+ * 端末の紛失に備え、そのユーザーの登録済みのパスキーと既存セッションもすべて失効させる。
+ * セッションだけを消しても、失くした端末のパスキーでログインし直せてしまう。
  */
 export const issueInvitation = async (userId: number) => {
   const user = await prisma.user.findUnique({
@@ -22,6 +23,7 @@ export const issueInvitation = async (userId: number) => {
   const expiresAt = new Date(Date.now() + INVITATION_TTL_MS);
   await prisma.$transaction([
     prisma.invitation.deleteMany({ where: { userId, usedAt: null } }),
+    prisma.passkey.deleteMany({ where: { userId } }),
     prisma.session.deleteMany({ where: { userId } }),
     prisma.invitation.create({
       data: { tokenHash: hashToken(token), userId, expiresAt },
