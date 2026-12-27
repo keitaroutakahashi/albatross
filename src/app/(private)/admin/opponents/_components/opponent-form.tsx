@@ -24,6 +24,15 @@ export const OpponentForm = ({ action, initial, deleteTarget }: Props) => {
             maxLength={50}
             defaultValue={initial?.name}
           />
+          <TextField
+            name="tsLeagueUrl"
+            label="ts-league のチームページ"
+            state={state}
+            type="url"
+            placeholder="https://"
+            hint="試合予想で、相手の成績を取得するのに使います"
+            defaultValue={initial?.tsLeagueUrl ?? undefined}
+          />
         </>
       )}
     </FormShell>

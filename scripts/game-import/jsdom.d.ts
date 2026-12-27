@@ -1,4 +1,4 @@
-// @types/jsdom を入れずに済むよう、parse-ts-league.ts が使う範囲だけ宣言する
+// @types/jsdom を入れずに済むよう、ts-league・vcuda のパーサーが使う範囲だけ宣言する
 declare module "jsdom" {
   export class JSDOM {
     constructor(html: string);

@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { EventLink } from "@/app/_features/events/components/event-link";
 import { getUpcomingGame } from "@/app/_features/games/api/get-games";
+import { PredictionLink } from "@/app/_features/predictions/components/prediction-link";
 import {
   formatAsDayName,
   formatAsMMDDWithDot,
@@ -14,6 +15,7 @@ import { GameCountdown } from "@/app/(public)/_components/game-countdown";
 /**
  * Hero の下端に表示する、次の試合の情報バー。
  * SP・PC ともに「日時 + 会場 / 対戦相手 + 導線 / カウントダウン」の 3 段で表示する。
+ * 試合予想があるときは、その下に予想への導線を足す。
  */
 export const NextGameBar = async () => {
   const game = await getUpcomingGame();
@@ -88,6 +90,8 @@ export const NextGameBar = async () => {
           <span className="block size-3 bg-secondary rounded-full animate-pulse-dot" />
           <GameCountdown targetDate={game.event.date.toISOString()} />
         </div>
+
+        <PredictionLink game={game} className="mt-1 w-full max-w-sm" />
       </div>
     </div>
   );

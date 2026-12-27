@@ -13,9 +13,9 @@ import type {
   ParsedGame,
   ParsedPitcher,
 } from "./game-import/types";
+import { TEAM_SLUG } from "./ts-league/own-team";
 
-// 自チームの ts-league 上の URL。チーム名の表記が変わっても、リンクで特定する
-const TEAM_PATH = "/team/alba-tross/";
+const TEAM_PATH = `/team/${TEAM_SLUG}/`;
 const MAX_INNINGS = 9;
 
 const [htmlPath, outPath, sourceUrl] = process.argv.slice(2);

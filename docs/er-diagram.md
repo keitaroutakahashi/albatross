@@ -75,6 +75,7 @@ erDiagram
 "Opponent" {
   Int id PK
   String name UK
+  String tsLeagueUrl "nullable"
   DateTime createdAt
   DateTime updatedAt
 }
@@ -142,6 +143,29 @@ erDiagram
   String aiBadPoints "nullable"
   String videoUrl "nullable"
   String externalUrl "nullable"
+  DateTime createdAt
+  DateTime updatedAt
+}
+"GamePrediction" {
+  Int id PK
+  Int opponentId FK
+  Int gameId FK,UK "nullable"
+  Float winProbability
+  Float drawProbability
+  Float loseProbability
+  Float teamRuns
+  Float opponentRuns
+  Int teamRunsLow
+  Int teamRunsHigh
+  Int opponentRunsLow
+  Int opponentRunsHigh
+  String scenario
+  Json innings
+  Json keyPoints
+  Json keyPlayers
+  Json lineup
+  Json basis
+  String formulaVersion
   DateTime createdAt
   DateTime updatedAt
 }
@@ -228,6 +252,8 @@ erDiagram
 "Game" }o--o| "League" : league
 "Game" }o--o| "Ground" : ground
 "Game" }o--o| "Opponent" : opponent
+"GamePrediction" }o--|| "Opponent" : opponent
+"GamePrediction" |o--o| "Game" : game
 "GameParticipant" }o--|| "Game" : game
 "GameParticipant" }o--|| "Member" : member
 "GameMvp" }o--|| "Game" : game
@@ -334,6 +360,7 @@ Properties as follows:
 
 - `id`:
 - `name`:
+- `tsLeagueUrl`:
 - `createdAt`:
 - `updatedAt`:
 
@@ -416,6 +443,32 @@ Properties as follows:
 - `aiBadPoints`:
 - `videoUrl`:
 - `externalUrl`:
+- `createdAt`:
+- `updatedAt`:
+
+### `GamePrediction`
+
+Properties as follows:
+
+- `id`:
+- `opponentId`:
+- `gameId`:
+- `winProbability`:
+- `drawProbability`:
+- `loseProbability`:
+- `teamRuns`:
+- `opponentRuns`:
+- `teamRunsLow`:
+- `teamRunsHigh`:
+- `opponentRunsLow`:
+- `opponentRunsHigh`:
+- `scenario`:
+- `innings`:
+- `keyPoints`:
+- `keyPlayers`:
+- `lineup`:
+- `basis`:
+- `formulaVersion`:
 - `createdAt`:
 - `updatedAt`:
 
