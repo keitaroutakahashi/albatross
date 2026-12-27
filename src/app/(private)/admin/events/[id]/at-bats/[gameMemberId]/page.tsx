@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { positionFullLabel } from "@/app/_constants/labels";
+import { parseId } from "@/app/_utils/id";
 import { savePlateAppearances } from "@/app/(private)/admin/_actions/plate-appearance";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import {
   getGameMemberWithAtBats,
   getGameOfEvent,
 } from "@/app/(private)/admin/_data/game";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import {
   type AtBatRowInitial,
   PlateAppearancesForm,

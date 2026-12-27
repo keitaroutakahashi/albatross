@@ -5,6 +5,7 @@ import { toGameShare } from "@/app/_features/share/event-share";
 import { renderCommonImage } from "@/app/_features/share/image/common-image";
 import { renderGameImage } from "@/app/_features/share/image/game-image";
 import { SHARE_IMAGE_SIZE } from "@/app/_features/share/image/render";
+import { parseId } from "@/app/_utils/id";
 
 export const alt = "試合・練習の情報";
 export const size = SHARE_IMAGE_SIZE;
@@ -15,8 +16,8 @@ type Props = {
 };
 
 export default async function Image({ params }: Props) {
-  const eventId = Number.parseInt((await params).id, 10);
-  const event = Number.isNaN(eventId) ? null : await getEventType(eventId);
+  const eventId = parseId((await params).id);
+  const event = await getEventType(eventId);
 
   if (!event) {
     notFound();

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import {
   deleteLeague,
   updateLeague,
 } from "@/app/(private)/admin/_actions/league";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getLeague } from "@/app/(private)/admin/_data/league";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { LeagueForm } from "@/app/(private)/admin/leagues/_components/league-form";
 
 export const metadata: Metadata = {

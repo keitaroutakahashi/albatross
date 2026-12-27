@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import {
   deleteOpponent,
   updateOpponent,
 } from "@/app/(private)/admin/_actions/opponent";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getOpponent } from "@/app/(private)/admin/_data/opponent";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { OpponentForm } from "@/app/(private)/admin/opponents/_components/opponent-form";
 
 export const metadata: Metadata = {

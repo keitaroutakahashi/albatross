@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import { formatSeason } from "@/app/_utils/season";
 import {
   deleteSeason,
@@ -7,7 +8,6 @@ import {
 } from "@/app/(private)/admin/_actions/season";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getSeason } from "@/app/(private)/admin/_data/season";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { SeasonForm } from "@/app/(private)/admin/seasons/_components/season-form";
 
 export const metadata: Metadata = {

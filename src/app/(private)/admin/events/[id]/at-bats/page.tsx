@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { positionLabel } from "@/app/_constants/labels";
 import { formatAtBatResult } from "@/app/_features/games/utils/at-bat-result";
+import { parseId } from "@/app/_utils/id";
 import { Badge } from "@/app/(private)/admin/_components/badge";
 import { ListCard } from "@/app/(private)/admin/_components/list-card";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
@@ -9,7 +10,6 @@ import {
   getGameOfEvent,
   getLineupWithAtBats,
 } from "@/app/(private)/admin/_data/game";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { LineupRequiredNotice } from "@/app/(private)/admin/events/[id]/_components/lineup-required-notice";
 
 export const metadata: Metadata = {

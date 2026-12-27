@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import { formatMemberLabel } from "@/app/_utils/uniform-number";
 import { saveEventMembers } from "@/app/(private)/admin/_actions/event-member";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getEventParticipation } from "@/app/(private)/admin/_data/game";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { EventMembersForm } from "@/app/(private)/admin/events/[id]/_components/event-members-form";
 
 export const metadata: Metadata = {

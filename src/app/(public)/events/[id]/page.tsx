@@ -10,6 +10,7 @@ import {
   toGameShare,
   toPracticeShare,
 } from "@/app/_features/share/event-share";
+import { parseId } from "@/app/_utils/id";
 import { Root as GameRoot } from "@/app/(public)/events/[id]/_components/game/root";
 import { Root as PracticeRoot } from "@/app/(public)/events/[id]/_components/practice/root";
 
@@ -23,10 +24,8 @@ const getCachedGame = cache(getGame);
 const getCachedPractice = cache(getPractice);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const eventId = Number.parseInt((await params).id, 10);
-  const event = Number.isNaN(eventId)
-    ? null
-    : await getCachedEventType(eventId);
+  const eventId = parseId((await params).id);
+  const event = await getCachedEventType(eventId);
 
   if (!event) {
     return {};
@@ -43,13 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { id } = await params;
-  const eventId = Number.parseInt(id, 10);
-
-  if (Number.isNaN(eventId)) {
-    notFound();
-  }
-
+  const eventId = parseId((await params).id);
   const event = await getCachedEventType(eventId);
 
   if (!event) {
