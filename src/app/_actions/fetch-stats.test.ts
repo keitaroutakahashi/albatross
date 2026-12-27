@@ -42,10 +42,10 @@ describe.each([
     expect(api).toHaveBeenCalledWith("2026", undefined);
   });
 
-  it("公開エンドポイントのため、整数でないリーグ ID は無視する", async () => {
-    for (const bad of [1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+  it("公開エンドポイントのため、ID にならないリーグ ID は無視する", async () => {
+    for (const bad of [1.5, Number.NaN, 0, -1, 99999999999, { gt: 0 }]) {
       vi.mocked(api).mockClear();
-      await action("2026", bad);
+      await action("2026", bad as never);
       expect(api).toHaveBeenCalledWith("2026", undefined);
     }
   });
@@ -58,8 +58,8 @@ describe("fetchMemberStats", () => {
     expect(getMemberStats).toHaveBeenCalledWith(3, "2026");
   });
 
-  it("公開エンドポイントのため、整数でない ID では取得しない", async () => {
-    for (const bad of [1.5, Number.NaN, "3", { gt: 0 }, undefined]) {
+  it("公開エンドポイントのため、ID にならない値では取得しない", async () => {
+    for (const bad of [1.5, 0, -1, 99999999999, "3", { gt: 0 }, undefined]) {
       await expect(fetchMemberStats(bad as never, "all")).rejects.toThrow();
     }
 
@@ -74,8 +74,8 @@ describe("fetchMyStats", () => {
     expect(getMyStats).toHaveBeenCalledWith(3);
   });
 
-  it("公開エンドポイントのため、整数でない ID では取得しない", async () => {
-    for (const bad of [1.5, Number.NaN, "3", {}, undefined]) {
+  it("公開エンドポイントのため、ID にならない値では取得しない", async () => {
+    for (const bad of [1.5, 0, -1, 99999999999, "3", {}, undefined]) {
       await expect(fetchMyStats(bad as never)).rejects.toThrow();
     }
 

@@ -13,7 +13,7 @@ describe("toLeagueId", () => {
   });
 
   it("不正な値は絞り込まない（undefined）", () => {
-    for (const value of ["", "abc", "1.5", "0", "-1"]) {
+    for (const value of ["", "abc", "1.5", "0", "-1", "99999999999"]) {
       expect(toLeagueId(value)).toBeUndefined();
     }
   });
