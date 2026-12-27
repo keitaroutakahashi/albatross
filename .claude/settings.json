@@ -29,6 +29,12 @@
       "mcp__chrome-devtools__emulate",
       "mcp__chrome-devtools__hover"
     ],
+    "ask": [
+      "Bash(pnpm *:production*--apply*)",
+      "Bash(pnpm *auth:invite:production*)",
+      "Bash(pnpm *db:migrate:production*)",
+      "Bash(pnpm *db:seed:production*)"
+    ],
     "deny": [
       "Bash(sudo:*)",
       "Bash(rm:*)",
