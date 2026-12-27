@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { parseGoogleMapEmbed } from "@/app/_utils/google-map";
 import {
+  httpUrl,
   optionalText,
   requiredText,
 } from "@/app/(private)/admin/_schemas/fields";
@@ -28,7 +29,7 @@ export const groundSchema = z.object({
   name: requiredText(50),
   address: requiredText(200),
   access: optionalText(500),
-  url: requiredText(500).pipe(z.url("URL の形式で入力してください")),
+  url: requiredText(500).pipe(httpUrl),
   imagePath: optionalText(200),
   mapEmbedUrl,
 });

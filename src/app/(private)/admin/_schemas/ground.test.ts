@@ -12,6 +12,21 @@ const valid = {
 };
 
 describe("groundSchema", () => {
+  it("公式サイトの URL は、http(s) だけを受け付ける", () => {
+    for (const url of ["https://example.com/", "http://example.com/"]) {
+      expect(groundSchema.parse({ ...valid, url })).toMatchObject({ url });
+    }
+
+    for (const url of ["foo", "javascript:alert(1)", "data:text/html,x"]) {
+      expect(
+        groundSchema.safeParse({ ...valid, url }).error?.issues[0],
+      ).toMatchObject({
+        path: ["url"],
+        message: "http:// または https:// で始まる URL を入力してください",
+      });
+    }
+  });
+
   it("地図は未入力でもよく、null にする", () => {
     expect(groundSchema.parse(valid)).toMatchObject({ mapEmbedUrl: null });
     expect(
