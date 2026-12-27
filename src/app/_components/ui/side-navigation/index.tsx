@@ -5,6 +5,7 @@ import {
   type LucideIcon,
   Shield,
   Sword,
+  Swords,
   Trophy,
   Users,
   Volleyball,
@@ -36,7 +37,10 @@ type NavGroup = {
 const NAV_GROUPS: NavGroup[] = [
   {
     label: "イベント",
-    items: [{ href: "/events", label: "イベント一覧", icon: Calendar }],
+    items: [
+      { href: "/events", label: "イベント一覧", icon: Calendar },
+      { href: "/predictions", label: "試合予想", icon: Swords },
+    ],
   },
   {
     label: "メンバー",

@@ -1,4 +1,5 @@
 import type { GameDetail } from "@/app/_features/games/api/get-games";
+import { PredictionLink } from "@/app/_features/predictions/components/prediction-link";
 import { EventNote } from "@/app/(public)/events/[id]/_components/event-note";
 import { AIAnalysis } from "@/app/(public)/events/[id]/_components/game/ai-analysis";
 import { BenchLineup } from "@/app/(public)/events/[id]/_components/game/bench-lineup";
@@ -23,6 +24,7 @@ export const Root = async ({ game }: Props) => {
       <div className="mt-4" />
       <GameOverview game={game} />
       <div className="@content:max-w-5xl @content:mx-auto px-3 @content:px-5 py-6 flex flex-col @content:gap-y-14 gap-y-10">
+        <PredictionLink game={game} />
         <ScoreBoard game={game} />
         {/* 終了した試合は振り返りを、それ以外は会場やメンバーを先に読めるようにする */}
         {game.event.status === "completed" ? (
