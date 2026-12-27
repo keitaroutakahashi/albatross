@@ -1,8 +1,14 @@
 import {
+  findAchievedMilestones,
+  findNearMilestones,
+  findNextMilestones,
   getAchievedMilestones,
   getUpcomingMilestones,
   type MilestoneStat,
+  RECORDS_PAGE_RULES,
   type RecordTotals,
+  TEAM_RULES,
+  type TeamMilestoneStat,
 } from "@/app/_utils/stats/milestones";
 
 const totals = (values: Partial<RecordTotals> = {}): RecordTotals => ({
@@ -231,4 +237,153 @@ describe("getAchievedMilestones", () => {
   it("初出場は節目に含めない", () => {
     expect(getAchievedMilestones(totals(), totals({ games: 1 }))).toEqual([]);
   });
+});
+
+describe("記録ページの選手の節目", () => {
+  const getAchieved = (stat: MilestoneStat, before: number, after: number) =>
+    findAchievedMilestones(
+      RECORDS_PAGE_RULES,
+      totals({ [stat]: before }),
+      totals({ [stat]: after }),
+    ).map((m) => m.target);
+
+  it.each<MilestoneStat>(["hits", "rbi", "stolenBases", "strikeouts", "games"])(
+    "%s は 10 ごと。初めての記録と 5 は節目にしない",
+    (stat) => {
+      expect(getAchieved(stat, 0, 9)).toEqual([]);
+      expect(getAchieved(stat, 9, 10)).toEqual([10]);
+      expect(getAchieved(stat, 10, 19)).toEqual([]);
+      expect(getAchieved(stat, 19, 20)).toEqual([20]);
+    },
+  );
+
+  it.each<MilestoneStat>(["doubles", "homeRuns", "wins"])(
+    "%s は 5 ごと。初めての記録は節目にしない",
+    (stat) => {
+      expect(getAchieved(stat, 0, 4)).toEqual([]);
+      expect(getAchieved(stat, 4, 5)).toEqual([5]);
+      expect(getAchieved(stat, 5, 9)).toEqual([]);
+      expect(getAchieved(stat, 14, 15)).toEqual([15]);
+    },
+  );
+
+  it("投球回は 10 回（30 アウト）ごと。29 アウトではまだ届かない", () => {
+    expect(getAchieved("outs", 0, 29)).toEqual([]);
+    expect(getAchieved("outs", 29, 30)).toEqual([30]);
+    expect(getAchieved("outs", 30, 59)).toEqual([]);
+    expect(getAchieved("outs", 59, 61)).toEqual([60]);
+  });
+
+  it("同時に届いた節目は、決まった記録の順に返す", () => {
+    const all: RecordTotals = {
+      games: 10,
+      outs: 30,
+      strikeouts: 10,
+      wins: 5,
+      stolenBases: 10,
+      rbi: 10,
+      homeRuns: 5,
+      doubles: 5,
+      hits: 10,
+    };
+
+    expect(
+      findAchievedMilestones(RECORDS_PAGE_RULES, totals(), all).map(
+        (m) => m.stat,
+      ),
+    ).toEqual([
+      "hits",
+      "doubles",
+      "homeRuns",
+      "rbi",
+      "stolenBases",
+      "wins",
+      "strikeouts",
+      "outs",
+      "games",
+    ]);
+  });
+
+  it("あと少しの節目を、件数を絞らずに、残りが少ない順に返す", () => {
+    const result = findNearMilestones(
+      RECORDS_PAGE_RULES,
+      totals({
+        hits: 8,
+        doubles: 4,
+        rbi: 19,
+        stolenBases: 7,
+        strikeouts: 7,
+        // 26 アウトなら、10 回まで残り 1 回 1/3
+        outs: 26,
+      }),
+    );
+
+    expect(result).toEqual([
+      { stat: "doubles", current: 4, target: 5, remaining: 1 },
+      { stat: "rbi", current: 19, target: 20, remaining: 1 },
+      { stat: "outs", current: 26, target: 30, remaining: 4 },
+      { stat: "hits", current: 8, target: 10, remaining: 2 },
+      { stat: "strikeouts", current: 7, target: 10, remaining: 3 },
+    ]);
+  });
+
+  it("投球回は、残り 3 回までをあと少しとする", () => {
+    const getNear = (outs: number) =>
+      findNearMilestones(RECORDS_PAGE_RULES, totals({ outs })).map(
+        (m) => m.remaining,
+      );
+
+    expect(getNear(20)).toEqual([]);
+    expect(getNear(21)).toEqual([9]);
+  });
+
+  it("あと少しの節目が無ければ、最も近いものも返さない", () => {
+    expect(
+      findNearMilestones(RECORDS_PAGE_RULES, totals({ hits: 7, games: 11 })),
+    ).toEqual([]);
+  });
+});
+
+describe("チームの節目", () => {
+  it("勝利は 10、安打と得点は 50 ごとに、次の節目を返す", () => {
+    expect(
+      findNextMilestones(TEAM_RULES, { wins: 9, hits: 50, runs: 149 }),
+    ).toEqual([
+      { stat: "wins", current: 9, target: 10, remaining: 1 },
+      { stat: "hits", current: 50, target: 100, remaining: 50 },
+      { stat: "runs", current: 149, target: 150, remaining: 1 },
+    ]);
+  });
+
+  it("まだ 0 の記録も返す", () => {
+    expect(
+      findNextMilestones(TEAM_RULES, { wins: 0, hits: 0, runs: 0 }),
+    ).toEqual([
+      { stat: "wins", current: 0, target: 10, remaining: 10 },
+      { stat: "hits", current: 0, target: 50, remaining: 50 },
+      { stat: "runs", current: 0, target: 50, remaining: 50 },
+    ]);
+  });
+
+  it.each<[TeamMilestoneStat, number, number, number[]]>([
+    ["wins", 9, 10, [10]],
+    ["wins", 0, 9, []],
+    ["hits", 49, 50, [50]],
+    ["hits", 10, 49, []],
+    ["runs", 45, 52, [50]],
+    ["runs", 0, 49, []],
+  ])(
+    "%s が %i から %i になったとき、届いた節目は %j",
+    (stat, before, after, targets) => {
+      const zero = { wins: 0, hits: 0, runs: 0 };
+
+      expect(
+        findAchievedMilestones(
+          TEAM_RULES,
+          { ...zero, [stat]: before },
+          { ...zero, [stat]: after },
+        ),
+      ).toEqual(targets.map((target) => ({ stat, target })));
+    },
+  );
 });
