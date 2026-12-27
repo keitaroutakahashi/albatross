@@ -33,3 +33,21 @@ export const calculateUnearnedRunRate = ({
   unearnedRuns: number;
   runs: number;
 }): number | null => (runs > 0 ? unearnedRuns / runs : null);
+
+/**
+ * 与四死球率（与四死球 ÷ 対戦した打者）を算出する。
+ * 打者の人数はアウト・被安打・四死球の合計とする（失策で出た打者は含まない）。
+ */
+export const calculateWalksAllowedRate = ({
+  outs,
+  hitsAllowed,
+  walks,
+}: {
+  outs: number;
+  hitsAllowed: number;
+  /** 与四球 + 与死球 */
+  walks: number;
+}): number | null => {
+  const batters = outs + hitsAllowed + walks;
+  return batters > 0 ? walks / batters : null;
+};
