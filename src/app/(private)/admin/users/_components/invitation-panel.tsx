@@ -92,7 +92,8 @@ export const InvitationPanel = ({
           type="button"
           variant="outline"
           size="sm"
-          disabled={isPending}
+          // 自分に発行するとログインが消える。もう一度押すとログイン画面へ移り、リンクを見直せなくなる
+          disabled={isPending || (isSelf && issued)}
           onClick={handleIssue}
         >
           {isPending ? <Spinner /> : <LinkIcon />}

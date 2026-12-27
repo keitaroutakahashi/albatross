@@ -106,4 +106,19 @@ describe("InvitationPanel", () => {
     );
     expect(issue).not.toHaveBeenCalled();
   });
+
+  it("自分のリンクを発行したあとは、ログインが消えていて次は発行できないため、押せなくする", async () => {
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<InvitationPanel canSignIn isSelf passkeyCount={1} issue={issue} />);
+
+    clickReissue();
+    await screen.findByLabelText("招待リンク");
+
+    const button = screen.getByRole("button", { name: "招待リンクを再発行" });
+    // 処理中の無効化と区別するため、処理中の表示が消えるまで待つ
+    await waitFor(() =>
+      expect(button.querySelector(".lucide-link")).toBeInTheDocument(),
+    );
+    expect(button).toBeDisabled();
+  });
 });
