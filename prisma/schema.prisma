@@ -233,11 +233,13 @@ model Ground {
 
 // 対戦相手チーム
 model Opponent {
-  id        Int      @id @default(autoincrement())
-  name      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  games     Game[]
+  id          Int              @id @default(autoincrement())
+  name        String           @unique
+  tsLeagueUrl String? // ts-league のチームページの URL。試合予想で相手の成績を取得するのに使う
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  games       Game[]
+  predictions GamePrediction[]
 }
 
 // チームメンバー
@@ -387,8 +389,50 @@ model Game {
   // 外部サイトへのリンク（例: 大会公式サイトの試合結果ページ）
   externalUrl String?
 
+  // 試合前に作った予想
+  prediction GamePrediction?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+// 試合予想
+// 最終的な予想だけを持つ。計算方法は docs/game-prediction.md、JSON の形は
+// src/app/_features/predictions/schemas/prediction.ts を参照
+model GamePrediction {
+  id Int @id @default(autoincrement())
+
+  opponentId Int
+  opponent   Opponent @relation(fields: [opponentId], references: [id])
+  gameId     Int?     @unique // 予定のない相手との予想では null
+  game       Game?    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  // 確率（0〜1）
+  winProbability  Float
+  drawProbability Float
+  loseProbability Float
+
+  // 予想得点と、10 回に 8 回ほどが収まる幅
+  teamRuns         Float
+  opponentRuns     Float
+  teamRunsLow      Int
+  teamRunsHigh     Int
+  opponentRunsLow  Int
+  opponentRunsHigh Int
+
+  scenario   String // 予想展開の文章
+  innings    Json // イニング別の予想得点
+  keyPoints  Json // 攻略ポイント
+  keyPlayers Json // 両チームのキーマン
+  lineup     Json // 予想に使ったオーダー。当日の変更後も振り返れるように写しを持つ
+  basis      Json // 根拠にした成績。取得元の値は後で変わるため、使った時点の値を持つ
+
+  formulaVersion String // 計算式の版
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([opponentId])
 }
 
 // 試合参加メンバー
