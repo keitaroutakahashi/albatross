@@ -33,6 +33,8 @@ const { issueInvitation } = await import("@/lib/auth/invitation");
 const { UserRole } = await import("@/generated/prisma/enums");
 
 try {
+  // 発行するとパスキーが消えるため、設定の不備でリンクを作れないときは、発行の前に止める
+  const { origin } = getWebAuthnConfig();
   let user = await prisma.user.findUnique({ where: { email } });
 
   if (!user) {
@@ -52,9 +54,11 @@ try {
   }
 
   const { token, expiresAt } = await issueInvitation(user.id);
-  console.log(`\n${getWebAuthnConfig().origin}/invite/${token}`);
+  console.log(`\n${origin}/invite/${token}`);
   console.log(`\n有効期限: ${expiresAt.toLocaleString("ja-JP")}`);
-  console.log("このユーザーの既存のログインは無効になりました");
+  console.log(
+    "このユーザーの登録済みのパスキーと既存のログインは無効になりました",
+  );
 } catch (error) {
   if (error instanceof AuthError && error.code === "not_allowed") {
     console.error("このユーザーは一般ユーザーのため、招待できません");

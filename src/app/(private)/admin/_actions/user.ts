@@ -98,7 +98,7 @@ export const deleteUser = async (id: number): Promise<ActionState> => {
   redirect("/admin/users");
 };
 
-/** パスキー登録用の招待リンクを発行する。再発行すると、以前のリンクと既存のログインは無効になる */
+/** パスキー登録用の招待リンクを発行する。再発行すると、以前のリンク・登録済みのパスキー・既存のログインは無効になる */
 export const issueUserInvitation = async (
   id: number,
 ): Promise<
@@ -106,11 +106,14 @@ export const issueUserInvitation = async (
 > => {
   await requireAccess("users");
 
+  // 発行するとパスキーが消えるため、設定の不備でリンクを作れないときは、発行の前に止める
+  const { origin } = getWebAuthnConfig();
+
   try {
     const { token, expiresAt } = await issueInvitation(id);
     return {
       ok: true,
-      url: `${getWebAuthnConfig().origin}/invite/${token}`,
+      url: `${origin}/invite/${token}`,
       expiresAt: expiresAt.toISOString(),
     };
   } catch (error) {
