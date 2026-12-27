@@ -1,20 +1,26 @@
+import type { ReactNode } from "react";
 import {
   formatAmount,
   formatMilestone,
 } from "@/app/_features/records/utils/milestone-label";
-import type { UpcomingMilestone } from "@/app/_utils/stats/milestones";
+import type {
+  RecordStat,
+  UpcomingMilestone,
+} from "@/app/_utils/stats/milestones";
 
 type Props = {
-  milestone: UpcomingMilestone;
+  milestone: UpcomingMilestone<RecordStat>;
+  children?: ReactNode;
 };
 
 /** 次の節目までの残りと進み具合。リスト（ul）の中に置く */
-export const MilestoneCard = ({ milestone }: Props) => {
+export const MilestoneCard = ({ milestone, children }: Props) => {
   const { stat, target, current, remaining } = milestone;
   const { value, unit } = formatAmount(stat, remaining);
 
   return (
     <li className="flex-1 rounded-lg border border-gray-200 bg-white p-3">
+      {children}
       <p className="flex items-baseline justify-between gap-x-2 text-sm">
         <span className="font-bold">
           {formatMilestone({ stat, target })}まで

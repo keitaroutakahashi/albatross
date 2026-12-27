@@ -3,6 +3,7 @@
 import {
   Calendar,
   type LucideIcon,
+  Medal,
   Shield,
   Sword,
   Swords,
@@ -53,6 +54,7 @@ const NAV_GROUPS: NavGroup[] = [
       { href: "/batting-stats", label: "打者成績", icon: Sword },
       { href: "/pitching-stats", label: "投手成績", icon: Volleyball },
       { href: "/contribution-stats", label: "貢献度", icon: Trophy },
+      { href: "/records", label: "記録", icon: Medal },
     ],
   },
 ];

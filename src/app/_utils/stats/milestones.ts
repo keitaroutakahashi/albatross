@@ -26,7 +26,7 @@ export type TeamRecordTotals = {
 
 export type MilestoneStat = keyof RecordTotals;
 export type TeamMilestoneStat = keyof TeamRecordTotals;
-type RecordStat = MilestoneStat | TeamMilestoneStat;
+export type RecordStat = MilestoneStat | TeamMilestoneStat;
 
 /** 節目の決め方。投球回はアウト数で指定する */
 type MilestoneRule = {

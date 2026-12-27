@@ -1,11 +1,11 @@
 import { OUTS_PER_INNING } from "@/app/_utils/stats/innings";
 import type {
   AchievedMilestone,
-  MilestoneStat,
+  RecordStat,
 } from "@/app/_utils/stats/milestones";
 
 type StatLabel = {
-  /** 「初勝利」のように使う呼び方 */
+  /** 「初勝利」や見出しに使う呼び方 */
   name: string;
   /** 「通算 5 勝」のように、数に続ける呼び方。name と同じなら省く */
   countedName?: string;
@@ -13,7 +13,7 @@ type StatLabel = {
   unit: string;
 };
 
-const STAT_LABEL: Record<MilestoneStat, StatLabel> = {
+export const STAT_LABEL: Record<RecordStat, StatLabel> = {
   hits: { name: "安打", unit: "本" },
   doubles: { name: "二塁打", unit: "本" },
   homeRuns: { name: "本塁打", unit: "本" },
@@ -23,6 +23,7 @@ const STAT_LABEL: Record<MilestoneStat, StatLabel> = {
   strikeouts: { name: "奪三振", unit: "個" },
   outs: { name: "投球回", unit: "回" },
   games: { name: "試合出場", unit: "試合" },
+  runs: { name: "得点", unit: "点" },
 };
 
 /** 数と単位。数だけを大きく見せられるように分けて持つ */
@@ -43,7 +44,7 @@ const formatOuts = (outs: number, unit: string): Amount => {
 };
 
 /** 記録の数を、画面に出す数と単位に分ける。投球回はアウト数で受け取る */
-export const formatAmount = (stat: MilestoneStat, amount: number): Amount => {
+export const formatAmount = (stat: RecordStat, amount: number): Amount => {
   const { unit } = STAT_LABEL[stat];
 
   return stat === "outs"
@@ -54,7 +55,7 @@ export const formatAmount = (stat: MilestoneStat, amount: number): Amount => {
 export const formatMilestone = ({
   stat,
   target,
-}: Pick<AchievedMilestone, "stat" | "target">): string => {
+}: AchievedMilestone<RecordStat>): string => {
   const { name, countedName = name } = STAT_LABEL[stat];
 
   return target === 1
