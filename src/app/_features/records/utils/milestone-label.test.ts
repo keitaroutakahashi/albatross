@@ -1,6 +1,8 @@
 import {
   formatAmount,
+  formatAmountText,
   formatMilestone,
+  formatTarget,
 } from "@/app/_features/records/utils/milestone-label";
 import type { MilestoneStat, RecordStat } from "@/app/_utils/stats/milestones";
 
@@ -30,6 +32,26 @@ describe("formatMilestone", () => {
     ["runs", 200, "通算 200 得点"],
   ])("%s の %i は「%s」と呼ぶ", (stat, target, label) => {
     expect(formatMilestone({ stat, target })).toBe(label);
+  });
+});
+
+describe("formatTarget", () => {
+  it.each<[RecordStat, number, string]>([
+    ["hits", 20, "20 安打"],
+    ["wins", 5, "5 勝"],
+    ["outs", 150, "50 投球回"],
+  ])("%s の %i は、通算を付けずに「%s」と呼ぶ", (stat, target, label) => {
+    expect(formatTarget({ stat, target })).toBe(label);
+  });
+});
+
+describe("formatAmountText", () => {
+  it.each<[RecordStat, number, string]>([
+    ["hits", 2, "2 本"],
+    ["outs", 2, "2/3 回"],
+    ["outs", 8, "2 回 2/3"],
+  ])("%s の %i は「%s」と書く", (stat, amount, text) => {
+    expect(formatAmountText(stat, amount)).toBe(text);
   });
 });
 

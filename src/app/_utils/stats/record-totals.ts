@@ -6,10 +6,8 @@ import { OUTS_PER_INNING } from "@/app/_utils/stats/innings";
 import {
   type AchievedMilestone,
   findAchievedMilestones,
-  RECORDS_PAGE_RULES,
+  GRAND_RULES,
   type RecordTotals,
-  TEAM_RULES,
-  type TeamMilestoneStat,
   type TeamRecordTotals,
 } from "@/app/_utils/stats/milestones";
 import { resolvePitchingDecision } from "@/app/_utils/stats/pitching-decision";
@@ -77,11 +75,10 @@ export type RecordGame = TeamGameScore & {
   })[];
 };
 
-type GameMilestones<G> = {
+type GrandGame<G> = {
   game: G;
-  team: AchievedMilestone<TeamMilestoneStat>[];
-  /** 選手の ID ごとの節目。届いた選手だけを持つ */
-  members: Map<number, AchievedMilestone[]>;
+  /** 選手の ID ごとの、この試合で届いた大記録。届いた選手だけを持つ */
+  grand: Map<number, AchievedMilestone[]>;
 };
 
 const addTotals = <S extends string>(
@@ -105,7 +102,7 @@ const summarizeTeamTotals = (game: RecordGame): TeamRecordTotals => {
 };
 
 /**
- * 試合を順に積み上げ、チームと選手の通算と、試合ごとに届いた節目を返す。
+ * 試合を順に積み上げ、チームと選手の通算と、試合ごとに届いた大記録を返す。
  * 助っ人の記録はチームの通算にだけ入れ、個人の記録としては扱わない。
  *
  * @param games 古い順の試合
@@ -113,13 +110,12 @@ const summarizeTeamTotals = (game: RecordGame): TeamRecordTotals => {
 export const trackRecords = <G extends RecordGame>(games: G[]) => {
   let team: TeamRecordTotals = { wins: 0, hits: 0, runs: 0 };
   const members = new Map<number, RecordTotals>();
-  const gameMilestones: GameMilestones<G>[] = [];
+  const grandGames: GrandGame<G>[] = [];
 
   for (const game of games) {
-    const teamBefore = team;
-    team = addTotals(teamBefore, summarizeTeamTotals(game));
+    team = addTotals(team, summarizeTeamTotals(game));
 
-    const reached: GameMilestones<G>["members"] = new Map();
+    const grand: GrandGame<G>["grand"] = new Map();
 
     for (const gm of game.gameMembers) {
       if (gm.member.category === "guest") continue;
@@ -128,20 +124,12 @@ export const trackRecords = <G extends RecordGame>(games: G[]) => {
       const after = addTotals(before, summarizeRecordTotals([{ ...gm, game }]));
       members.set(gm.memberId, after);
 
-      const milestones = findAchievedMilestones(
-        RECORDS_PAGE_RULES,
-        before,
-        after,
-      );
-      if (milestones.length > 0) reached.set(gm.memberId, milestones);
+      const milestones = findAchievedMilestones(GRAND_RULES, before, after);
+      if (milestones.length > 0) grand.set(gm.memberId, milestones);
     }
 
-    gameMilestones.push({
-      game,
-      team: findAchievedMilestones(TEAM_RULES, teamBefore, team),
-      members: reached,
-    });
+    grandGames.push({ game, grand });
   }
 
-  return { team, members, games: gameMilestones };
+  return { team, members, games: grandGames };
 };

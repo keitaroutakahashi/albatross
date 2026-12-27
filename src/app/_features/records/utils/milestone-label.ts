@@ -52,13 +52,26 @@ export const formatAmount = (stat: RecordStat, amount: number): Amount => {
     : { value: String(amount), unit };
 };
 
-export const formatMilestone = ({
+/** 「2 本」「2 回 2/3」のように、数と単位をつなげて書く */
+export const formatAmountText = (stat: RecordStat, amount: number): string => {
+  const { value, unit } = formatAmount(stat, amount);
+
+  return `${value} ${unit}`;
+};
+
+/** 「20 安打」のように、通算を省いて短く書く */
+export const formatTarget = ({
   stat,
   target,
 }: AchievedMilestone<RecordStat>): string => {
   const { name, countedName = name } = STAT_LABEL[stat];
 
-  return target === 1
-    ? `初${name}`
-    : `通算 ${formatAmount(stat, target).value} ${countedName}`;
+  return `${formatAmount(stat, target).value} ${countedName}`;
 };
+
+export const formatMilestone = (
+  milestone: AchievedMilestone<RecordStat>,
+): string =>
+  milestone.target === 1
+    ? `初${STAT_LABEL[milestone.stat].name}`
+    : `通算 ${formatTarget(milestone)}`;

@@ -149,22 +149,22 @@ describe("trackRecords", () => {
           gameMember(1, { plateAppearances: singles(1) }),
           gameMember(9, {
             member: { category: "guest" },
-            plateAppearances: singles(10),
+            plateAppearances: singles(50),
           }),
         ],
       }),
     ]);
 
-    expect(team.hits).toBe(11);
+    expect(team.hits).toBe(51);
     expect([...members.keys()]).toEqual([1]);
-    expect(games[0].members.size).toBe(0);
+    expect(games[0].grand.size).toBe(0);
   });
 
-  it("選手ごとに試合をまたいで積み上げ、届いた試合に節目を付ける", () => {
+  it("選手ごとに試合をまたいで積み上げ、届いた試合に大記録を付ける", () => {
     const first = game({
       gameMembers: [
-        gameMember(1, { plateAppearances: singles(9) }),
-        gameMember(2, { plateAppearances: singles(9) }),
+        gameMember(1, { plateAppearances: singles(49) }),
+        gameMember(2, { plateAppearances: singles(49) }),
       ],
     });
     const second = game({
@@ -179,13 +179,13 @@ describe("trackRecords", () => {
 
     const { members, games } = trackRecords([first, second, third]);
 
-    expect(members.get(1)).toMatchObject({ hits: 10, games: 2 });
-    expect(members.get(2)).toMatchObject({ hits: 10, games: 3 });
+    expect(members.get(1)).toMatchObject({ hits: 50, games: 2 });
+    expect(members.get(2)).toMatchObject({ hits: 50, games: 3 });
     expect(games.map((g) => g.game)).toEqual([first, second, third]);
-    expect(games.map((g) => [...g.members])).toEqual([
+    expect(games.map((g) => [...g.grand])).toEqual([
       [],
-      [[1, [{ stat: "hits", target: 10 }]]],
-      [[2, [{ stat: "hits", target: 10 }]]],
+      [[1, [{ stat: "hits", target: 50 }]]],
+      [[2, [{ stat: "hits", target: 50 }]]],
     ]);
   });
 
@@ -208,19 +208,5 @@ describe("trackRecords", () => {
     ]);
 
     expect(members.get(1)).toMatchObject({ wins: 1, outs: 42 });
-  });
-
-  it("チームの節目も、届いた試合に付ける", () => {
-    const { games } = trackRecords([
-      game({ teamScore: 48 }),
-      game({ teamScore: 1 }),
-      game({ teamScore: 3 }),
-    ]);
-
-    expect(games.map((g) => g.team)).toEqual([
-      [],
-      [],
-      [{ stat: "runs", target: 50 }],
-    ]);
   });
 });
