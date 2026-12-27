@@ -18,7 +18,7 @@ export default defineConfig(async () => {
       mockReset: true,
       restoreMocks: true,
       clearMocks: true,
-      include: ["./src/**/*.test.{ts,tsx}"],
+      include: ["./src/**/*.test.{ts,tsx}", "./scripts/**/*.test.ts"],
       globalSetup: "./tests/vitest.setup.ts",
       setupFiles: ["./tests/vitest.setupFiles.ts"],
       environment: "jsdom",
