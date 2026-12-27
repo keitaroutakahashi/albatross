@@ -2,8 +2,10 @@ import {
   findAchievedMilestones,
   findNearMilestones,
   findNextMilestones,
+  GRAND_RULES,
   getAchievedMilestones,
   getUpcomingMilestones,
+  isGrandMilestone,
   type MilestoneStat,
   RECORDS_PAGE_RULES,
   type RecordTotals,
@@ -341,6 +343,51 @@ describe("記録ページの選手の節目", () => {
     expect(
       findNearMilestones(RECORDS_PAGE_RULES, totals({ hits: 7, games: 11 })),
     ).toEqual([]);
+  });
+});
+
+describe("大記録", () => {
+  const getAchieved = (stat: MilestoneStat, before: number, after: number) =>
+    findAchievedMilestones(
+      GRAND_RULES,
+      totals({ [stat]: before }),
+      totals({ [stat]: after }),
+    ).map((m) => m.target);
+
+  it.each<MilestoneStat>(["hits", "rbi", "stolenBases", "strikeouts", "games"])(
+    "%s は 50 ごと",
+    (stat) => {
+      expect(getAchieved(stat, 0, 49)).toEqual([]);
+      expect(getAchieved(stat, 49, 50)).toEqual([50]);
+      expect(getAchieved(stat, 50, 99)).toEqual([]);
+      expect(getAchieved(stat, 99, 100)).toEqual([100]);
+    },
+  );
+
+  it.each<MilestoneStat>(["doubles", "homeRuns", "wins"])(
+    "%s は 10 ごと",
+    (stat) => {
+      expect(getAchieved(stat, 0, 9)).toEqual([]);
+      expect(getAchieved(stat, 9, 10)).toEqual([10]);
+      expect(getAchieved(stat, 10, 19)).toEqual([]);
+    },
+  );
+
+  it("投球回は 50 回（150 アウト）ごと。149 アウトではまだ届かない", () => {
+    expect(getAchieved("outs", 0, 149)).toEqual([]);
+    expect(getAchieved("outs", 149, 150)).toEqual([150]);
+  });
+
+  it.each<[MilestoneStat, number, boolean]>([
+    ["hits", 50, true],
+    ["hits", 60, false],
+    ["hits", 100, true],
+    ["homeRuns", 5, false],
+    ["homeRuns", 10, true],
+    ["outs", 60, false],
+    ["outs", 150, true],
+  ])("記録ページの節目 %s の %i は、大記録か: %s", (stat, target, grand) => {
+    expect(isGrandMilestone({ stat, target })).toBe(grand);
   });
 });
 

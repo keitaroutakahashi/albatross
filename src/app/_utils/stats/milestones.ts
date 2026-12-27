@@ -67,6 +67,19 @@ export const RECORDS_PAGE_RULES: MilestoneRules<MilestoneStat> = {
   games: { early: [], interval: 10 },
 };
 
+/** 大記録の節目。記録ページの節目の一部になるよう、間隔はその倍数にする */
+export const GRAND_RULES: MilestoneRules<MilestoneStat> = {
+  hits: { early: [], interval: 50 },
+  doubles: { early: [], interval: 10 },
+  homeRuns: { early: [], interval: 10 },
+  rbi: { early: [], interval: 50 },
+  stolenBases: { early: [], interval: 50 },
+  wins: { early: [], interval: 10 },
+  strikeouts: { early: [], interval: 50 },
+  outs: { early: [], interval: 50 * OUTS_PER_INNING },
+  games: { early: [], interval: 50 },
+};
+
 export const TEAM_RULES: MilestoneRules<TeamMilestoneStat> = {
   wins: { early: [], interval: 10 },
   hits: { early: [], interval: 50 },
@@ -85,6 +98,9 @@ const WIDE_NEAR_REMAINING: Partial<Record<MilestoneStat, number>> = {
   strikeouts: 3,
   outs: 3 * OUTS_PER_INNING,
 };
+
+/** 残りがこの数以内なら「リーチ」とみなす。投球回はイニングで数える */
+const REACH_REMAINING = 1;
 
 /** 「あと少し」の節目を出す最大件数 */
 const UPCOMING_COUNT = 3;
@@ -120,20 +136,33 @@ const getReachedMilestone = (
     ? Math.floor(value / interval) * interval
     : (early.findLast((milestone) => milestone <= value) ?? 0);
 
-/** 残りを、画面に出す単位で返す。アウト数のままだと、投球回だけ残りが 3 倍に見える */
-const getDisplayRemaining = ({ stat, remaining }: UpcomingMilestone): number =>
-  stat === "outs" ? remaining / OUTS_PER_INNING : remaining;
+/** 画面に出す単位に直す。アウト数のままだと、投球回だけほかの記録の 3 倍に見える */
+const toDisplayUnits = (stat: MilestoneStat, amount: number): number =>
+  stat === "outs" ? amount / OUTS_PER_INNING : amount;
+
+export const compareByStat = (
+  a: UpcomingMilestone,
+  b: UpcomingMilestone,
+): number => MILESTONE_STATS.indexOf(a.stat) - MILESTONE_STATS.indexOf(b.stat);
 
 /** 残りが少ない順、同じなら記録の並び順に並べる */
-export const compareByRemaining = (
+const compareByRemaining = (
   a: UpcomingMilestone,
   b: UpcomingMilestone,
 ): number =>
-  getDisplayRemaining(a) - getDisplayRemaining(b) ||
-  MILESTONE_STATS.indexOf(a.stat) - MILESTONE_STATS.indexOf(b.stat);
+  toDisplayUnits(a.stat, a.remaining) - toDisplayUnits(b.stat, b.remaining) ||
+  compareByStat(a, b);
 
 const isNear = ({ stat, remaining }: UpcomingMilestone): boolean =>
   remaining <= (WIDE_NEAR_REMAINING[stat] ?? NEAR_REMAINING);
+
+export const isReach = ({ stat, remaining }: UpcomingMilestone): boolean =>
+  toDisplayUnits(stat, remaining) <= REACH_REMAINING;
+
+export const isGrandMilestone = ({
+  stat,
+  target,
+}: AchievedMilestone): boolean => target % GRAND_RULES[stat].interval === 0;
 
 /** すべての記録の次の節目を、rules の並び順で返す */
 export const findNextMilestones = <S extends RecordStat>(
@@ -151,7 +180,7 @@ export const findNextMilestones = <S extends RecordStat>(
  * 選手の次の節目を、残りが少ない順に返す。
  * まだ 0 の記録は、できていないことが目立つため対象にしない。
  */
-const findStartedMilestones = (
+export const findStartedMilestones = (
   rules: MilestoneRules<MilestoneStat>,
   totals: RecordTotals,
 ): UpcomingMilestone[] =>
