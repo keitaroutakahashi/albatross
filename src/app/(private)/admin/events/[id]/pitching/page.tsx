@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pitchingDecisionLabel } from "@/app/_constants/labels";
+import { parseId } from "@/app/_utils/id";
 import { resolvePitchingDecision } from "@/app/_utils/stats/pitching-decision";
 import { formatMemberLabel } from "@/app/_utils/uniform-number";
 import { Badge } from "@/app/(private)/admin/_components/badge";
@@ -11,7 +12,6 @@ import {
   getGameOfEvent,
   getPitchingResults,
 } from "@/app/(private)/admin/_data/game";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 
 export const metadata: Metadata = {
   title: "投手の成績",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import { saveLineup } from "@/app/(private)/admin/_actions/lineup";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import {
@@ -7,7 +8,6 @@ import {
   getLineupCandidates,
 } from "@/app/(private)/admin/_data/game";
 import { MAX_STARTERS } from "@/app/(private)/admin/_schemas/lineup";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { LineupForm } from "@/app/(private)/admin/events/[id]/_components/lineup-form";
 import { ParticipantsRequiredNotice } from "@/app/(private)/admin/events/[id]/_components/participants-required-notice";
 

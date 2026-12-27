@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { parseJstDateTimeLocal } from "@/app/_utils/date/date";
+import { MAX_ID } from "@/app/_utils/id";
 
 /** 必須の文字列 */
 export const requiredText = (max = 100) =>
@@ -95,9 +96,6 @@ export const optionalNumber = (min: number, max: number) =>
         .max(max, `${max}以下で入力してください`)
         .nullable(),
     );
-
-/** DB の ID（Int）の上限 */
-const MAX_ID = 2_147_483_647;
 
 /** select で選んだ関連データの ID */
 export const requiredId = requiredInt(1, MAX_ID);

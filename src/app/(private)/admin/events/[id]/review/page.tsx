@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import { formatMemberLabel } from "@/app/_utils/uniform-number";
 import { updateEventReview } from "@/app/(private)/admin/_actions/event";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getEvent } from "@/app/(private)/admin/_data/event";
 import { getMvpEditorData } from "@/app/(private)/admin/_data/game";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { toEventFormInitial } from "@/app/(private)/admin/events/_components/event-form-initial";
 import { EventReviewForm } from "@/app/(private)/admin/events/_components/event-review-form";
 

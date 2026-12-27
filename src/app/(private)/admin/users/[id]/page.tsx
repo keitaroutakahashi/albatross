@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import {
   deleteUser,
   issueUserInvitation,
@@ -7,7 +8,6 @@ import {
 } from "@/app/(private)/admin/_actions/user";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getLinkableMembers, getUser } from "@/app/(private)/admin/_data/user";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { InvitationPanel } from "@/app/(private)/admin/users/_components/invitation-panel";
 import { UserForm } from "@/app/(private)/admin/users/_components/user-form";
 import { requireUser } from "@/lib/auth/current-user";

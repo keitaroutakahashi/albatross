@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import { updateEventSchedule } from "@/app/(private)/admin/_actions/event";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import {
   getEvent,
   getEventFormOptions,
 } from "@/app/(private)/admin/_data/event";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { toEventFormInitial } from "@/app/(private)/admin/events/_components/event-form-initial";
 import { EventScheduleForm } from "@/app/(private)/admin/events/_components/event-schedule-form";
 

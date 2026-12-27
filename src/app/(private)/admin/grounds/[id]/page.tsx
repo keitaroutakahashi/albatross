@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { parseId } from "@/app/_utils/id";
 import {
   deleteGround,
   updateGround,
 } from "@/app/(private)/admin/_actions/ground";
 import { PageHeader } from "@/app/(private)/admin/_components/page-header";
 import { getGround } from "@/app/(private)/admin/_data/ground";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { GroundForm } from "@/app/(private)/admin/grounds/_components/ground-form";
 
 export const metadata: Metadata = {

@@ -5,6 +5,7 @@ import {
   formatJstDateTimeWithDay,
   isOnOrAfterJstDay,
 } from "@/app/_utils/date/date";
+import { parseId } from "@/app/_utils/id";
 import { deleteEvent } from "@/app/(private)/admin/_actions/event";
 import { DeleteButton } from "@/app/(private)/admin/_components/delete-button";
 import { OverdueMark } from "@/app/(private)/admin/_components/overdue-mark";
@@ -21,7 +22,6 @@ import {
   buildGameSteps,
   buildPracticeSteps,
 } from "@/app/(private)/admin/_utils/event-progress";
-import { parseId } from "@/app/(private)/admin/_utils/id";
 import { EventResultSummary } from "@/app/(private)/admin/events/_components/event-result-summary";
 import { EventTypeTag } from "@/app/(private)/admin/events/_components/event-type-tag";
 import { EventStatusControl } from "@/app/(private)/admin/events/[id]/_components/event-status-control";
