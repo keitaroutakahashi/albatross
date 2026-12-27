@@ -193,6 +193,8 @@ describe("getMyStats", () => {
         upcoming: [
           { stat: "rbi", target: 5, current: 4, remaining: 1 },
           { stat: "strikeouts", target: 5, current: 4, remaining: 1 },
+          // 3 回 1/3 = 10 アウト。5 回まで残り 1 回 2/3
+          { stat: "outs", target: 15, current: 10, remaining: 5 },
         ],
       },
     });

@@ -1,5 +1,5 @@
 import { getMemberRecords } from "@/app/_features/members/api/get-member-records";
-import type { AtBatResult } from "@/generated/prisma/enums";
+import type { AtBatResult, GameResult } from "@/generated/prisma/enums";
 import prisma from "@/lib/prisma";
 
 vi.mock("@/lib/prisma", () => ({
@@ -11,10 +11,23 @@ type Input = {
   rbi?: number;
   stolenBases?: number;
   strikeouts?: number;
+  inningsPitched?: number;
+  partialOuts?: number | null;
+  isResponsible?: boolean;
+  gameResult?: GameResult;
 };
 
 const appearance = (
-  { results = [], rbi = 0, stolenBases = 0, strikeouts }: Input,
+  {
+    results = [],
+    rbi = 0,
+    stolenBases = 0,
+    strikeouts,
+    inningsPitched = 0,
+    partialOuts = null,
+    isResponsible = false,
+    gameResult = "win",
+  }: Input,
   index: number,
 ) => ({
   stolenBases,
@@ -23,9 +36,13 @@ const appearance = (
     rbi: i === 0 ? rbi : 0,
     isScoringPosition: false,
   })),
-  pitchingResult: strikeouts === undefined ? null : { strikeouts },
+  pitchingResult:
+    strikeouts === undefined
+      ? null
+      : { strikeouts, inningsPitched, partialOuts, isResponsible },
   game: {
     eventId: index + 1,
+    result: gameResult,
     opponent: { name: `相手${index + 1}` },
     event: { date: new Date(`2026-04-0${index + 1}T04:00:00Z`) },
   },
@@ -124,6 +141,28 @@ describe("getMemberRecords", () => {
       { stat: "hits", current: 3, target: 5, remaining: 2 },
       { stat: "games", current: 3, target: 5, remaining: 2 },
       { stat: "strikeouts", current: 7, target: 10, remaining: 3 },
+    ]);
+  });
+
+  it("二塁打・勝利・投球回の節目も返す", async () => {
+    mockAppearances([
+      { strikeouts: 0, inningsPitched: 4, partialOuts: 1 },
+      {
+        results: ["double"],
+        strikeouts: 0,
+        inningsPitched: 2,
+        isResponsible: true,
+      },
+    ]);
+
+    const { achievement } = await getMemberRecords(3);
+
+    expect(achievement?.milestones).toEqual([
+      { stat: "hits", target: 1 },
+      { stat: "doubles", target: 1 },
+      { stat: "wins", target: 1 },
+      // 4 回 1/3 + 2 回 = 6 回 1/3 で、5 回（15 アウト）に届く
+      { stat: "outs", target: 15 },
     ]);
   });
 });
