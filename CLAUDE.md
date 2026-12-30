@@ -129,6 +129,7 @@ Tailwind CSS の `md`（768px）を基準にレスポンシブ対応を行う。
 - 公開ページのアクセスは Google アナリティクス（GA4）で測る。環境変数 `GA_MEASUREMENT_ID`（例: `G-XXXXXXXXXX`）が無ければ何も読み込まない
 - `GA_MEASUREMENT_ID` は Vercel の Production にだけ設定する。Preview・`.env.local`・`.env.production` に書くと、開発中のアクセスが混ざる。公開ページは作成済みのものを使い回すため、設定を変えたらデプロイし直す
 - タグは `src/app/(public)/layout.tsx` で読み込み、root layout には置かない。招待リンクの URL に入っているトークンが Google に送られるため
+- 一度読み込んだタグは、再読み込みするまで動き続ける。管理画面・ログイン・招待の画面から公開ページへは、同じタブで移動するリンクを置かない（`target="_blank" rel="noopener noreferrer"` で開く）
 - ページ間の移動は、GA の「拡張計測機能」の「ブラウザの履歴イベントに基づくページの変更」で数える。コードから `page_view` を送ると二重に数えられる
 
 ## 注意事項

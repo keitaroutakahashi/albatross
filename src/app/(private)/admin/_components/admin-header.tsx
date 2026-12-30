@@ -13,8 +13,12 @@ export const AdminHeader = () => {
           Albatross 管理
         </Link>
         <nav className="flex items-center gap-4">
+          {/* 同じタブで開くと、公開ページで読み込んだ Google アナリティクスが
+              管理画面に戻った後も動き続け、管理画面の閲覧まで数えてしまう */}
           <Link
             href="/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-1 text-xs text-primary-foreground/80"
           >
             公開サイト
