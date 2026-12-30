@@ -11,7 +11,7 @@ export const alt = "2026年度シーズンまとめ";
 export const size = SHARE_IMAGE_SIZE;
 export const contentType = "image/png";
 
-// 取り込みスクリプトは DB を直接更新するため、管理画面の更新がなくても作り直す
+// 取り込みスクリプトからの反映に失敗しても、1 時間後には新しくなるようにする
 export const revalidate = 3600;
 
 export default async function Image() {

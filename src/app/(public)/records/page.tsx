@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "記録",
 };
 
-// 試合はスクリプトからも DB に直接取り込まれ、そのときはページを作り直せないため、1 時間ごとに作り直す
+// 次の公式戦は日時が過ぎると切り替わるため、データの更新がなくても作り直す
 export const revalidate = 3600;
 
 export default function Page() {

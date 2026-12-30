@@ -19,6 +19,7 @@ import {
 } from "@/app/_utils/stats/prediction";
 import { predictionDataSchema } from "./prediction/data";
 import { loadTarget, parseTargetArgs, toLineup } from "./prediction/target";
+import { reflectToSite } from "./site/revalidate";
 
 // lib/prisma.ts は読み込み時に DATABASE_URL を参照するため、先に環境変数を読み込む
 config({ path: ".env.local", quiet: true });
@@ -133,6 +134,7 @@ const main = async () => {
       : tx.gamePrediction.create({ data: { ...values, gameId } });
   });
   console.log(`\n保存しました: /predictions/${saved.id}`);
+  await reflectToSite();
 };
 
 try {
