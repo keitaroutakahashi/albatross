@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   description: "草野球チーム Albatross の試合日程・結果と成績",
   // title と description はページの値が使われ、画像は opengraph-image が使われる
   openGraph: { siteName: "Albatross", locale: "ja_JP", type: "website" },
+  // メンバー向けのサイトのため、検索結果に載せない。robots.txt では拒否しない。
+  // 検索エンジンがこの指定を読めなくなり、URL だけが検索結果に残ることがあるため
+  robots: { index: false, follow: false },
   title: {
     template: "%s | Albatross",
     default: "Albatross",
