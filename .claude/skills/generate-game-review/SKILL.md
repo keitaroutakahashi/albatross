@@ -94,6 +94,7 @@ pnpm review:save:production <eventId> <scratchpad>/review-text.json --apply  # �
 ```
 
 - すでに講評が入っているとき、空のとき、300 字を超えるときは、エラーで止まる。
+- 「公開ページへの反映に失敗しました」と出たときも、DB への保存は済んでいる。書き込みはやり直さず、`pnpm site:revalidate:production` を実行する。
 - 保存後は、`/admin/events/<id>` で表示を確認するようユーザーに伝える。
 
 ## 外部ページを使うとき

@@ -41,6 +41,7 @@
     "prediction:save": "tsx scripts/save-prediction.ts",
     "prediction:save:production": "NODE_ENV=production dotenv run -q -f .env.production -- tsx scripts/save-prediction.ts",
     "prediction:backtest": "tsx scripts/backtest-prediction.ts",
+    "site:revalidate:production": "NODE_ENV=production dotenv run -q -f .env.production -- tsx scripts/revalidate-site.ts",
     "generate:client": "prisma generate",
     "generate:next-type": "next typegen"
   },

@@ -94,7 +94,7 @@ export const toDeleteFailureState = (error: unknown): ActionState => {
   throw error;
 };
 
-/** 管理画面での更新を公開ページにも反映させる */
+/** データの更新を公開ページに反映させる。管理画面の保存と、/api/revalidate が呼ぶ */
 export const revalidateAll = () => {
   revalidatePath("/", "layout");
 };

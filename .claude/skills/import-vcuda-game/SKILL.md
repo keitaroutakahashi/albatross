@@ -102,7 +102,7 @@ pnpm game:import:production <scratchpad>/game.json
 pnpm game:import:production <scratchpad>/game.json --apply [--accept-warnings]
 ```
 
-手順は `import-ts-league-game` の手順 5 と同じ。実行後の「書き込み後」の値（得点・安打・勝敗）が、元ページと合っているかを確認して報告する。
+手順と、公開ページへの反映に失敗したときの対応は、`import-ts-league-game` の手順 5 と同じ。実行後の「書き込み後」の値（得点・安打・勝敗）が、元ページと合っているかを確認して報告する。
 
 ## 交代選手
 

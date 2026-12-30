@@ -22,6 +22,7 @@ import {
 } from "./game-import/ground-suggest";
 import type { ParsedGame } from "./game-import/types";
 import { fetchGameWeather, parseCoordinates } from "./game-import/weather";
+import { reflectToSite } from "./site/revalidate";
 
 // lib/prisma.ts は読み込み時に DATABASE_URL を参照するため、先に環境変数を読み込む
 config({ path: ".env.local" });
@@ -916,6 +917,9 @@ const gameId = await prisma.$transaction(async (tx) => {
   });
   return id;
 });
+
+// 下の読み直しに失敗しても反映されるよう、書き込みの直後に知らせる
+await reflectToSite();
 
 const after = await prisma.game.findUniqueOrThrow({
   where: { id: gameId },

@@ -10,6 +10,7 @@
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { config } from "dotenv";
+import { reflectToSite } from "./site/revalidate";
 
 // lib/prisma.ts は読み込み時に DATABASE_URL を参照するため、先に環境変数を読み込む
 config({ path: ".env.local" });
@@ -93,4 +94,5 @@ await prisma.game.update({
   data: { aiGoodPoints: goodPoints, aiBadPoints: badPoints },
 });
 console.log("\n保存しました");
+await reflectToSite();
 await prisma.$disconnect();
