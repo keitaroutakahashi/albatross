@@ -18,6 +18,8 @@ export const Root = () => {
           Google による情報の使用については、
           <a
             href="https://policies.google.com/technologies/partner-sites?hl=ja"
+            target="_blank"
+            rel="noopener noreferrer"
             className={LINK_CLASS_NAME}
           >
             Google のサービスを使用するサイトやアプリから収集した情報の Google
@@ -27,6 +29,8 @@ export const Root = () => {
           を無効にするか、
           <a
             href="https://tools.google.com/dlpage/gaoptout?hl=ja"
+            target="_blank"
+            rel="noopener noreferrer"
             className={LINK_CLASS_NAME}
           >
             オプトアウト アドオン
