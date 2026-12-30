@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export const Footer = () => {
   return (
@@ -23,8 +24,16 @@ export const Footer = () => {
           </li>
         </ul>
       </div>
-      <div className="bg-secondary flex items-center justify-center py-2">
-        <small className="text-xxs">© Albatross. All rights reserved.</small>
+      <div className="bg-secondary flex flex-wrap items-center justify-center gap-x-4 text-xxs">
+        <Link
+          href="/privacy"
+          className="py-2 underline underline-offset-2 hover:opacity-70"
+        >
+          プライバシーポリシー
+        </Link>
+        <small className="py-2 text-xxs">
+          © Albatross. All rights reserved.
+        </small>
       </div>
     </footer>
   );
