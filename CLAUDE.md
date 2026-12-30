@@ -37,6 +37,9 @@ pnpm db:reset         # DB リセット
 pnpm db:studio        # Prisma Studio 起動
 pnpm generate:client  # Prisma Client 生成
 
+# 公開ページへの反映
+pnpm site:revalidate:production  # 本番の公開ページを作り直す（本番の DB を直接直したときなど）
+
 # 認証（パスキー）
 pnpm auth:invite <email>                          # パスキー登録用の招待リンクを発行（開発）
 pnpm auth:invite <email> --create --role admin    # ユーザーを作成して発行（最初の管理者など）
@@ -99,6 +102,13 @@ Tailwind CSS の `md`（768px）を基準にレスポンシブ対応を行う。
 - 本番（Vercel）の環境変数は、アプリ用の `DATABASE_URL` をプール経由（`pooled.db.prisma.io`）、マイグレーション用の `DIRECT_URL` を直接接続（`db.prisma.io`）にする。直接接続の上限は、無料・Starter プランで 45 本。`DIRECT_URL` が無ければ `DATABASE_URL` を使う
 - 本番の DB は東京（`ap-northeast-1`）にある。Vercel の関数も `vercel.json` の `regions` で東京（`hnd1`）に置き、離さない。1 ページで DB と何度も往復するため、離れるとその回数だけ表示が遅れる
 - `DIRECT_URL` は `.env.local` に書かない。`DATABASE_URL` より優先されるため、本番の値を書くと `pnpm db:reset` が本番の DB を消す
+
+### 公開ページへの反映
+
+- 公開ページの多くは作成済みのものを使い回し、データが変わったときに作り直す。管理画面の Server Action は `revalidateAll`、本番の DB を直接書き換えるスクリプトは `reflectToSite`（`scripts/site/revalidate.ts`）を、保存の後に必ず呼ぶ。`pnpm db:seed:production` は呼ばないため、実行した後に `pnpm site:revalidate:production` を実行する
+- スクリプトからの反映は `POST /api/revalidate` で受け、環境変数 `REVALIDATE_SECRET` で確かめる。Vercel と `.env.production` に同じ値を設定する。送り先は `WEBAUTHN_ORIGIN`
+- `export const revalidate`（1 時間ごとの作り直し）を付けるのは、データが同じでも日時で「次の試合」などが変わるトップと記録。シーズンまとめにも、反映に失敗したときの保険として付けている
+- 成績ページ（打者・投手・チーム・貢献度）の既定の年度は 3 月 1 日に変わるが、`revalidate` が無いため、次にデータを更新するかデプロイするまで前の年度のまま
 
 ### 成績計算
 
