@@ -124,6 +124,13 @@ Tailwind CSS の `md`（768px）を基準にレスポンシブ対応を行う。
 - ローカル開発でパスキー登録を省くときは、`.env.local` に `AUTH_DISABLED_FOR_DEV=true` を書く。`pnpm dev` でだけ有効で、最初の管理者（無ければ開発用の管理者）としてログイン済みになる。本番では、この環境変数を設定しても無視して認証が有効のまま（`src/lib/auth/dev-bypass.ts`）。認証まわりの動作確認をするときは外す
 - 権限の確認は `proxy.ts` では行わない（Cookie の有無だけ見る）。各ページ・Server Action・データ取得関数で `requireAccess` などを必ず呼ぶ
 
+## アクセス解析
+
+- 公開ページのアクセスは Google アナリティクス（GA4）で測る。環境変数 `GA_MEASUREMENT_ID`（例: `G-XXXXXXXXXX`）が無ければ何も読み込まない
+- `GA_MEASUREMENT_ID` は Vercel の Production にだけ設定する。Preview・`.env.local`・`.env.production` に書くと、開発中のアクセスが混ざる。公開ページは作成済みのものを使い回すため、設定を変えたらデプロイし直す
+- タグは `src/app/(public)/layout.tsx` で読み込み、root layout には置かない。招待リンクの URL に入っているトークンが Google に送られるため
+- ページ間の移動は、GA の「拡張計測機能」の「ブラウザの履歴イベントに基づくページの変更」で数える。コードから `page_view` を送ると二重に数えられる
+
 ## 注意事項
 
 - `src/generated/` 配下は自動生成ファイルのため編集禁止
