@@ -97,6 +97,7 @@ Tailwind CSS の `md`（768px）を基準にレスポンシブ対応を行う。
 - enum を使う場合は小文字にする
 - seed データは各テーブル毎にファイルを分けて作成する
 - 本番（Vercel）の環境変数は、アプリ用の `DATABASE_URL` をプール経由（`pooled.db.prisma.io`）、マイグレーション用の `DIRECT_URL` を直接接続（`db.prisma.io`）にする。直接接続の上限は、無料・Starter プランで 45 本。`DIRECT_URL` が無ければ `DATABASE_URL` を使う
+- 本番の DB は東京（`ap-northeast-1`）にある。Vercel の関数も `vercel.json` の `regions` で東京（`hnd1`）に置き、離さない。1 ページで DB と何度も往復するため、離れるとその回数だけ表示が遅れる
 - `DIRECT_URL` は `.env.local` に書かない。`DATABASE_URL` より優先されるため、本番の値を書くと `pnpm db:reset` が本番の DB を消す
 
 ### 成績計算
